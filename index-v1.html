@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO sugerido (en Elementor se carga desde el plugin SEO, no desde este widget) -->
+<title>Reparación de Inyectores en Ceres | Mecánica Mondino · Inyección Diésel</title>
+<meta name="description" content="Taller especializado en inyección diésel y camiones en Ceres, Santa Fe. Reparación de inyectores y bombas inyectoras, prueba en banco y diagnóstico con scanner original. Consultá por WhatsApp.">
+</head>
+<body style="margin:0;background:#0b0c0f;">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ▼▼▼  COPIAR DESDE ACÁ PARA EL WIDGET HTML DE ELEMENTOR  ▼▼▼
+     ═══════════════════════════════════════════════════════════════ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   MECÁNICA MONDINO — Estilos encapsulados en .mm-site
+   Todas las clases usan prefijo "mm-" para no pisar el tema.
+   ============================================================ */
+
+/* ---------- 0. Variables y reset local ---------- */
+.mm-site{
+  --mm-black:#0b0c0f;
+  --mm-graphite:#16181d;
+  --mm-graphite-2:#1c1f25;
+  --mm-border:#2a2d34;
+  --mm-yellow:#ffb400;
+  --mm-yellow-soft:rgba(255,180,0,.12);
+  --mm-white:#ffffff;
+  --mm-text:#a9adb5;
+  --mm-radius:5px;
+  --mm-ease:cubic-bezier(.22,.61,.36,1);
+  --mm-t:.3s ease;
+  --mm-pad:72px;
+  --mm-head:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --mm-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  position:relative;
+  background:var(--mm-black);
+  color:var(--mm-text);
+  font-family:var(--mm-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+@media (min-width:900px){ .mm-site{ --mm-pad:120px; } }
+
+.mm-site *,.mm-site *::before,.mm-site *::after{ box-sizing:border-box; }
+/* :where() deja el reset con especificidad baja (0,1,0): les gana a los estilos
+   genéricos del tema (p, a, h2…) pero no pisa las clases mm- que vienen después */
+.mm-site :where(h1,h2,h3,h4,p,ul,ol,li,figure,blockquote){ margin:0; padding:0; }
+.mm-site :where(ul,ol){ list-style:none; }
+.mm-site :where(img){ display:block; max-width:100%; height:auto; }
+.mm-site :where(a){ color:inherit; text-decoration:none; }
+.mm-site :where(button){ font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-transform:none; letter-spacing:normal; }
+.mm-site svg{ flex-shrink:0; }
+.mm-site :focus-visible{ outline:2px solid var(--mm-yellow); outline-offset:3px; border-radius:2px; }
+.mm-site section[id]{ scroll-margin-top:76px; }
+
+.mm-site :where(h1,h2,h3,h4){
+  font-family:var(--mm-head);
+  color:var(--mm-white);
+  text-transform:uppercase;
+  font-weight:800;
+  line-height:.95;
+  letter-spacing:.005em;
+}
+
+/* ---------- 1. Utilidades ---------- */
+.mm-container{ width:100%; max-width:1240px; margin:0 auto; padding:0 20px; }
+@media (min-width:900px){ .mm-container{ padding:0 32px; } }
+.mm-section{ position:relative; padding:var(--mm-pad) 0; }
+.mm-y{ color:var(--mm-yellow); }
+
+.mm-eyebrow{
+  display:inline-flex; align-items:center; gap:12px;
+  font-family:var(--mm-head); font-weight:700; font-size:15px;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--mm-yellow);
+}
+.mm-eyebrow::before{ content:""; width:28px; height:2px; background:var(--mm-yellow); }
+
+.mm-h2{ font-size:clamp(38px,5.4vw,68px); margin-top:16px; }
+.mm-lead{ font-size:clamp(16px,1.5vw,18px); color:var(--mm-text); max-width:620px; margin-top:20px; }
+.mm-head{ margin-bottom:56px; }
+.mm-head--center{ text-align:center; }
+.mm-head--center .mm-lead{ margin-left:auto; margin-right:auto; }
+.mm-head--split{ display:grid; gap:20px; align-items:end; }
+@media (min-width:900px){ .mm-head--split{ grid-template-columns:1.1fr 1fr; gap:64px; } .mm-head--split .mm-lead{ margin-top:0; } }
+
+/* Franja de seguridad amarilla / negra */
+.mm-hazard{
+  height:8px;
+  background:repeating-linear-gradient(-45deg,var(--mm-yellow) 0 14px,var(--mm-black) 14px 28px);
+}
+
+/* Textura de chapa estriada (diamond plate) */
+.mm-plate{
+  background-color:var(--mm-graphite);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 22px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.022) 0 2px,transparent 2px 22px);
+}
+/* Grano sutil */
+.mm-grain::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. Botones ---------- */
+.mm-btn{
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  min-height:54px; padding:0 26px;
+  font-family:var(--mm-head); font-weight:700; font-size:17px; letter-spacing:.08em; text-transform:uppercase;
+  border-radius:3px; cursor:pointer; white-space:nowrap;
+  transition:background var(--mm-t),color var(--mm-t),border-color var(--mm-t),box-shadow var(--mm-t),transform var(--mm-t);
+}
+.mm-btn svg{ width:20px; height:20px; }
+.mm-btn .mm-arrow{ transition:transform var(--mm-t); }
+.mm-btn:hover .mm-arrow{ transform:translateX(5px); }
+.mm-btn--primary{ background:var(--mm-yellow); color:var(--mm-black); }
+.mm-btn--primary:hover{ background:#ffc533; box-shadow:0 10px 34px -8px rgba(255,180,0,.55); transform:translateY(-2px); }
+.mm-btn--ghost{ border:1.5px solid rgba(255,255,255,.35); color:var(--mm-white); }
+.mm-btn--ghost:hover{ border-color:var(--mm-yellow); color:var(--mm-yellow); }
+.mm-btn--dark{ background:var(--mm-black); color:var(--mm-white); }
+.mm-btn--dark:hover{ background:#000; box-shadow:0 14px 34px -10px rgba(0,0,0,.6); transform:translateY(-2px); }
+.mm-btn--lg{ min-height:64px; padding:0 34px; font-size:19px; }
+
+/* ---------- 3. Header ---------- */
+.mm-header{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  transition:background var(--mm-t),box-shadow var(--mm-t),border-color var(--mm-t),backdrop-filter var(--mm-t);
+  border-bottom:1px solid transparent;
+}
+.mm-header.is-scrolled{
+  background:rgba(11,12,15,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
+  border-bottom-color:var(--mm-border);
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.7);
+}
+.mm-header__inner{ display:flex; align-items:center; justify-content:space-between; height:84px; transition:height var(--mm-t); }
+.mm-header.is-scrolled .mm-header__inner{ height:70px; }
+
+.mm-logo{ display:flex; flex-direction:column; line-height:1; position:relative; z-index:2; }
+.mm-logo__name{ white-space:nowrap; font-family:var(--mm-head); font-weight:800; font-size:clamp(20px,6vw,25px); letter-spacing:.04em; color:var(--mm-white); text-transform:uppercase; }
+.mm-logo__name span{ color:var(--mm-yellow); }
+.mm-logo__sub{ white-space:nowrap; margin-top:5px; font-size:10.5px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--mm-text); }
+
+.mm-nav{ display:none; }
+.mm-nav ul{ display:flex; gap:34px; }
+.mm-nav a{
+  position:relative; font-family:var(--mm-head); font-weight:600; font-size:16px; letter-spacing:.12em; text-transform:uppercase; color:#d6d8dc;
+  padding:6px 0; transition:color var(--mm-t);
+}
+.mm-nav a::after{ content:""; position:absolute; left:0; bottom:0; height:2px; width:100%; background:var(--mm-yellow); transform:scaleX(0); transform-origin:right; transition:transform .35s var(--mm-ease); }
+.mm-nav a:hover{ color:var(--mm-white); }
+.mm-nav a:hover::after{ transform:scaleX(1); transform-origin:left; }
+
+.mm-header__cta{ display:none; min-height:46px; padding:0 20px; font-size:15px; }
+.mm-header__actions{ display:flex; align-items:center; gap:14px; position:relative; z-index:2; }
+
+.mm-burger{ width:46px; height:46px; display:grid; place-items:center; border:1px solid var(--mm-border); border-radius:3px; background:rgba(11,12,15,.4); }
+.mm-burger span{ display:block; width:20px; height:2px; background:var(--mm-white); position:relative; transition:background var(--mm-t); }
+.mm-burger span::before,.mm-burger span::after{ content:""; position:absolute; left:0; width:100%; height:2px; background:var(--mm-white); transition:transform .35s var(--mm-ease),top .35s var(--mm-ease); }
+.mm-burger span::before{ top:-7px; } .mm-burger span::after{ top:7px; }
+.mm-burger[aria-expanded="true"] span{ background:transparent; }
+.mm-burger[aria-expanded="true"] span::before{ top:0; transform:rotate(45deg); }
+.mm-burger[aria-expanded="true"] span::after{ top:0; transform:rotate(-45deg); }
+
+@media (min-width:1080px){
+  .mm-nav{ display:block; }
+  .mm-header__cta{ display:inline-flex; }
+  .mm-burger{ display:none; }
+}
+
+/* Menú mobile a pantalla completa */
+.mm-mobile{
+  position:fixed; inset:0; z-index:999;
+  background:var(--mm-black);
+  display:flex; flex-direction:column; justify-content:center; padding:110px 28px 40px;
+  clip-path:circle(0% at calc(100% - 43px) 42px);
+  transition:clip-path .6s var(--mm-ease); visibility:hidden;
+}
+.mm-mobile.is-open{ clip-path:circle(150% at calc(100% - 43px) 42px); visibility:visible; }
+.mm-mobile::before{ content:""; position:absolute; left:0; right:0; bottom:0; height:8px; background:repeating-linear-gradient(-45deg,var(--mm-yellow) 0 14px,var(--mm-black) 14px 28px); }
+.mm-mobile li{ opacity:0; transform:translateY(20px); transition:opacity .4s ease,transform .5s var(--mm-ease); }
+.mm-mobile.is-open li{ opacity:1; transform:none; }
+.mm-mobile.is-open li:nth-child(1){ transition-delay:.15s } .mm-mobile.is-open li:nth-child(2){ transition-delay:.2s }
+.mm-mobile.is-open li:nth-child(3){ transition-delay:.25s } .mm-mobile.is-open li:nth-child(4){ transition-delay:.3s }
+.mm-mobile.is-open li:nth-child(5){ transition-delay:.35s }
+.mm-mobile a.mm-mobile__link{
+  display:flex; align-items:baseline; gap:16px; padding:12px 0; border-bottom:1px solid var(--mm-border);
+  font-family:var(--mm-head); font-weight:800; font-size:clamp(36px,10vw,52px); text-transform:uppercase; color:var(--mm-white); line-height:1;
+}
+.mm-mobile a.mm-mobile__link small{ font-size:14px; color:var(--mm-yellow); letter-spacing:.1em; font-weight:700; }
+.mm-mobile .mm-btn{ margin-top:36px; width:100%; }
+@media (min-width:1080px){ .mm-mobile{ display:none; } }
+
+/* ---------- 4. Hero ---------- */
+.mm-hero{
+  position:relative; min-height:100vh; min-height:100svh;
+  display:flex; align-items:center;
+  padding:140px 0 150px;
+  background:#101216;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%);
+  isolation:isolate; overflow:hidden;
+}
+.mm-hero__bg{ position:absolute; inset:0; z-index:-2; }
+.mm-hero__bg img{ width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.06); animation:mm-zoom 14s ease-out forwards; }
+@keyframes mm-zoom{ to{ transform:scale(1); } }
+.mm-hero__overlay{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(11,12,15,.97) 0%,rgba(11,12,15,.88) 38%,rgba(11,12,15,.45) 70%,rgba(11,12,15,.25) 100%),
+    linear-gradient(0deg,rgba(11,12,15,.95) 0%,rgba(11,12,15,0) 40%);
+}
+@media (max-width:899px){
+  .mm-hero__overlay{ background:linear-gradient(180deg,rgba(11,12,15,.75) 0%,rgba(11,12,15,.85) 50%,rgba(11,12,15,.97) 100%); }
+}
+/* Línea diagonal de acento */
+.mm-hero__slash{
+  position:absolute; z-index:-1; top:-10%; right:22%; width:6px; height:130%;
+  background:linear-gradient(180deg,transparent,var(--mm-yellow) 30%,var(--mm-yellow) 70%,transparent);
+  transform:rotate(18deg); opacity:.9;
+  box-shadow:0 0 40px rgba(255,180,0,.35);
+}
+.mm-hero__slash--thin{ right:calc(22% + 30px); width:1px; opacity:.45; box-shadow:none; }
+@media (max-width:899px){ .mm-hero__slash{ right:-6%; opacity:.5; } .mm-hero__slash--thin{ display:none; } }
+
+.mm-hero__content{ max-width:860px; }
+.mm-hero h1{ font-size:clamp(48px,8vw,110px); line-height:.9; margin:24px 0 0; }
+.mm-hero h1 .mm-y{ display:block; }
+.mm-hero__sub{ font-size:clamp(16px,1.6vw,19px); color:#c4c7cd; max-width:600px; margin-top:28px; }
+.mm-hero__ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top:40px; }
+@media (max-width:520px){ .mm-hero__ctas .mm-btn{ width:100%; white-space:normal; text-align:center; } }
+
+.mm-hero__tags{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:44px; }
+.mm-hero__tags li{ display:flex; align-items:center; gap:9px; font-size:14px; font-weight:500; color:#d6d8dc; }
+.mm-hero__tags svg{ width:18px; height:18px; color:var(--mm-yellow); }
+
+/* Indicador de scroll */
+.mm-scroll{
+  position:absolute; right:44px; top:50%; transform:translateY(-50%);
+  display:none; flex-direction:column; align-items:center; gap:10px;
+  font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--mm-text);
+}
+.mm-scroll__mouse{ width:24px; height:38px; border:1.5px solid rgba(255,255,255,.45); border-radius:14px; position:relative; }
+.mm-scroll__mouse::after{ content:""; position:absolute; left:50%; top:7px; width:3px; height:8px; margin-left:-1.5px; border-radius:2px; background:var(--mm-yellow); animation:mm-wheel 1.8s ease-in-out infinite; }
+@keyframes mm-wheel{ 0%{ opacity:0; transform:translateY(0) } 30%{ opacity:1 } 100%{ opacity:0; transform:translateY(12px) } }
+@media (min-width:900px) and (min-height:760px){ .mm-scroll{ display:flex; } }
+
+/* ---------- 5. Franja de datos ---------- */
+.mm-stats{ position:relative; z-index:3; margin-top:-56px; }
+.mm-stats__grid{
+  display:grid; grid-template-columns:repeat(2,1fr);
+  background:var(--mm-graphite); border:1px solid var(--mm-border); border-top:3px solid var(--mm-yellow);
+  border-radius:var(--mm-radius); box-shadow:0 30px 60px -30px rgba(0,0,0,.8);
+}
+.mm-stat{ padding:28px 20px; border-right:1px solid var(--mm-border); border-bottom:1px solid var(--mm-border); }
+.mm-stat:nth-child(2n){ border-right:0; }
+.mm-stat:nth-child(n+3){ border-bottom:0; }
+.mm-stat__num{ font-family:var(--mm-head); font-weight:800; font-size:clamp(44px,5vw,64px); line-height:1; color:var(--mm-yellow); font-variant-numeric:tabular-nums; }
+.mm-stat__label{ margin-top:8px; font-family:var(--mm-head); font-weight:700; font-size:18px; letter-spacing:.06em; text-transform:uppercase; color:var(--mm-white); }
+.mm-stat__desc{ font-size:14px; margin-top:4px; line-height:1.5; }
+@media (max-width:899px){ .mm-stat__label{ font-size:15.5px; letter-spacing:.04em; line-height:1.2; } }
+@media (min-width:900px){
+  .mm-stats__grid{ grid-template-columns:repeat(4,1fr); }
+  .mm-stat{ padding:36px 32px; border-bottom:0; }
+  .mm-stat:nth-child(2n){ border-right:1px solid var(--mm-border); }
+  .mm-stat:last-child{ border-right:0; }
+}
+
+/* ---------- 6. Tarjetas de servicios ---------- */
+.mm-cards{ display:grid; gap:20px; }
+@media (min-width:640px){ .mm-cards{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px){ .mm-cards{ grid-template-columns:repeat(3,1fr); gap:24px; } }
+
+.mm-card{
+  position:relative; overflow:hidden;
+  background:var(--mm-graphite); border:1px solid var(--mm-border); border-radius:var(--mm-radius);
+  padding:36px 30px 34px;
+  transition:transform .4s var(--mm-ease),border-color var(--mm-t),box-shadow .4s var(--mm-ease);
+}
+.mm-card::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s ease;
+  background:radial-gradient(420px circle at 85% 0%,rgba(255,180,0,.12),transparent 60%);
+}
+.mm-card::after{ content:""; position:absolute; left:0; top:0; height:3px; width:100%; background:var(--mm-yellow); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--mm-ease); }
+.mm-card:hover{ transform:translateY(-6px); border-color:rgba(255,180,0,.7); box-shadow:0 24px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,180,0,.15),0 0 40px -10px rgba(255,180,0,.25); }
+.mm-card:hover::before{ opacity:1; }
+.mm-card:hover::after{ transform:scaleX(1); }
+.mm-card__num{
+  position:absolute; top:6px; right:18px;
+  font-family:var(--mm-head); font-weight:800; font-size:110px; line-height:1;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.08); transition:-webkit-text-stroke-color var(--mm-t);
+}
+.mm-card:hover .mm-card__num{ -webkit-text-stroke-color:rgba(255,180,0,.28); }
+.mm-card__icon{
+  width:60px; height:60px; display:grid; place-items:center; position:relative;
+  border:1px solid var(--mm-border); border-radius:4px; background:var(--mm-black); color:var(--mm-yellow);
+  transition:border-color var(--mm-t),background var(--mm-t);
+}
+.mm-card__icon svg{ width:30px; height:30px; }
+.mm-card:hover .mm-card__icon{ border-color:var(--mm-yellow); background:var(--mm-yellow-soft); }
+.mm-card h3{ font-size:28px; margin-top:26px; position:relative; }
+.mm-card p{ margin-top:12px; font-size:15.5px; position:relative; }
+.mm-card__list{ margin-top:16px; display:grid; gap:7px; position:relative; }
+.mm-card__list li{ display:flex; gap:10px; font-size:14.5px; color:#c4c7cd; line-height:1.45; }
+.mm-card__list li::before{ content:""; flex:0 0 6px; height:6px; margin-top:7px; background:var(--mm-yellow); transform:rotate(45deg); }
+
+/* ---------- 7. Inyección (sección estrella) ---------- */
+.mm-inj{ background:var(--mm-graphite); clip-path:polygon(0 60px,100% 0,100% calc(100% - 60px),0 100%); padding:calc(var(--mm-pad) + 40px) 0; }
+.mm-split{ display:grid; gap:48px; align-items:center; }
+@media (min-width:1000px){ .mm-split{ grid-template-columns:1fr 1fr; gap:80px; } .mm-split--rev > :first-child{ order:2; } }
+
+.mm-media{ position:relative; }
+.mm-media__frame{ position:relative; border-radius:var(--mm-radius); overflow:hidden; aspect-ratio:4/5; background:#22252b; }
+@media (max-width:999px){ .mm-media__frame{ aspect-ratio:4/3; } }
+.mm-media__frame img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s var(--mm-ease); }
+.mm-media:hover .mm-media__frame img{ transform:scale(1.04); }
+.mm-media__frame::after{ content:""; position:absolute; inset:0; background:linear-gradient(200deg,transparent 50%,rgba(11,12,15,.75)); }
+.mm-media__corner{ position:absolute; width:90px; height:90px; border:3px solid var(--mm-yellow); pointer-events:none; }
+.mm-media__corner--tl{ top:-14px; left:-14px; border-right:0; border-bottom:0; }
+.mm-media__corner--br{ bottom:-14px; right:-14px; border-left:0; border-top:0; }
+.mm-media__badge{
+  position:absolute; left:24px; bottom:24px; z-index:2;
+  display:flex; align-items:center; gap:14px;
+  background:rgba(11,12,15,.88); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border:1px solid var(--mm-border); border-left:3px solid var(--mm-yellow); border-radius:4px; padding:14px 18px;
+}
+.mm-media__badge strong{ font-family:var(--mm-head); font-size:22px; color:var(--mm-white); text-transform:uppercase; line-height:1; display:block; }
+.mm-media__badge span{ font-size:13px; }
+.mm-media__badge svg{ width:34px; height:34px; color:var(--mm-yellow); }
+
+.mm-types{ display:grid; gap:16px; margin-top:34px; }
+@media (min-width:600px){ .mm-types{ grid-template-columns:1fr 1fr; } }
+.mm-type{ background:var(--mm-black); border:1px solid var(--mm-border); border-radius:var(--mm-radius); padding:22px; }
+.mm-type h3{ font-size:22px; display:flex; align-items:center; gap:10px; }
+.mm-type h3 svg{ width:22px; height:22px; color:var(--mm-yellow); }
+.mm-type ul{ margin-top:14px; display:grid; gap:8px; }
+.mm-type li{ display:flex; gap:10px; font-size:14.5px; line-height:1.45; color:#c4c7cd; }
+.mm-type li svg{ width:16px; height:16px; margin-top:2px; color:var(--mm-yellow); }
+.mm-inj__note{ margin-top:22px; font-size:15px; padding-left:16px; border-left:2px solid var(--mm-yellow); }
+.mm-inj__note strong{ color:var(--mm-white); font-weight:600; }
+
+/* Línea de tiempo del proceso */
+.mm-process{ margin-top:var(--mm-pad); }
+.mm-process__title{ font-size:clamp(28px,3.4vw,40px); margin-bottom:44px; }
+.mm-steps{ position:relative; display:grid; gap:34px; padding-left:62px; }
+.mm-steps__track{ position:absolute; left:23px; top:24px; bottom:24px; width:2px; background:var(--mm-border); }
+.mm-steps__fill{ position:absolute; inset:0; background:var(--mm-yellow); transform:scaleY(0); transform-origin:top; transition:transform 1.8s var(--mm-ease); box-shadow:0 0 14px rgba(255,180,0,.5); }
+.mm-steps.is-in .mm-steps__fill{ transform:scaleY(1); }
+.mm-step{ position:relative; }
+.mm-step__dot{
+  position:absolute; left:-62px; top:0; width:48px; height:48px; display:grid; place-items:center;
+  background:var(--mm-black); border:2px solid var(--mm-border); border-radius:50%;
+  font-family:var(--mm-head); font-weight:800; font-size:18px; color:var(--mm-text);
+  transition:border-color .4s ease,color .4s ease,background .4s ease,box-shadow .4s ease;
+}
+.mm-steps.is-in .mm-step__dot{ border-color:var(--mm-yellow); color:var(--mm-black); background:var(--mm-yellow); box-shadow:0 0 0 6px rgba(255,180,0,.12); }
+.mm-steps.is-in .mm-step:nth-child(2) .mm-step__dot{ transition-delay:.1s } .mm-steps.is-in .mm-step:nth-child(3) .mm-step__dot{ transition-delay:.45s }
+.mm-steps.is-in .mm-step:nth-child(4) .mm-step__dot{ transition-delay:.8s } .mm-steps.is-in .mm-step:nth-child(5) .mm-step__dot{ transition-delay:1.15s }
+.mm-steps.is-in .mm-step:nth-child(6) .mm-step__dot{ transition-delay:1.5s }
+.mm-step h4{ font-size:22px; padding-top:4px; }
+.mm-step p{ font-size:14.5px; margin-top:8px; line-height:1.55; }
+@media (min-width:1000px){
+  .mm-steps{ grid-template-columns:repeat(5,1fr); gap:28px; padding-left:0; padding-top:76px; }
+  .mm-steps__track{ left:24px; right:24px; top:23px; bottom:auto; width:auto; height:2px; }
+  .mm-steps__fill{ transform:scaleX(0); transform-origin:left; }
+  .mm-steps.is-in .mm-steps__fill{ transform:scaleX(1); }
+  .mm-step__dot{ left:0; top:-76px; }
+}
+
+/* ---------- 8. Diagnóstico ---------- */
+.mm-diag .mm-split{ align-items:start; }
+.mm-compare{ border:1px solid var(--mm-border); border-radius:var(--mm-radius); overflow:hidden; background:var(--mm-graphite); margin-top:40px; }
+.mm-compare__row{ display:grid; grid-template-columns:1.25fr .8fr .8fr; align-items:center; border-top:1px solid var(--mm-border); }
+.mm-compare__row:first-child{ border-top:0; background:var(--mm-black); }
+.mm-compare__row > *{ padding:14px 16px; font-size:14.5px; }
+.mm-compare__row > :nth-child(n+2){ text-align:center; display:flex; justify-content:center; }
+.mm-compare__head{ font-family:var(--mm-head); font-weight:700; font-size:15px !important; letter-spacing:.1em; text-transform:uppercase; color:var(--mm-white); }
+.mm-compare__head--y{ color:var(--mm-yellow); background:rgba(255,180,0,.06); }
+.mm-compare__row > :nth-child(2){ background:rgba(255,180,0,.04); }
+.mm-compare__row span{ color:#d6d8dc; }
+.mm-ok{ width:22px; height:22px; color:var(--mm-yellow); }
+.mm-no{ width:22px; height:22px; color:#6b7079; }
+.mm-part{ font-size:13px; color:var(--mm-text); }
+
+.mm-checks{ display:grid; gap:14px; }
+.mm-check{
+  display:flex; gap:18px; align-items:flex-start;
+  background:var(--mm-graphite); border:1px solid var(--mm-border); border-radius:var(--mm-radius); padding:22px 22px;
+  transition:border-color var(--mm-t),transform .4s var(--mm-ease);
+}
+.mm-check:hover{ border-color:rgba(255,180,0,.6); transform:translateX(4px); }
+.mm-check__icon{ width:46px; height:46px; display:grid; place-items:center; border-radius:4px; background:var(--mm-yellow-soft); color:var(--mm-yellow); flex:0 0 46px; }
+.mm-check__icon svg{ width:24px; height:24px; }
+.mm-check h3{ font-size:21px; }
+.mm-check p{ font-size:14.5px; margin-top:6px; line-height:1.55; }
+.mm-diag__cta{ margin-top:28px; }
+
+/* ---------- 9. Marcas (marquee) ---------- */
+.mm-brands{ padding:56px 0; border-top:1px solid var(--mm-border); border-bottom:1px solid var(--mm-border); background:var(--mm-black); }
+.mm-brands__label{ text-align:center; font-family:var(--mm-head); font-weight:700; font-size:15px; letter-spacing:.24em; text-transform:uppercase; color:var(--mm-text); margin-bottom:28px; }
+.mm-brands h2{ font-size:15px; letter-spacing:.24em; color:var(--mm-text); font-weight:700; text-align:center; margin-bottom:28px; line-height:1.3; }
+.mm-marquee{ overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); }
+.mm-marquee__track{ display:flex; width:max-content; animation:mm-marquee 38s linear infinite; }
+.mm-marquee:hover .mm-marquee__track{ animation-play-state:paused; }
+.mm-marquee ul{ display:flex; gap:16px; padding-right:16px; }
+.mm-pill{
+  display:inline-flex; align-items:center; gap:14px; white-space:nowrap;
+  padding:14px 28px; border:1px solid var(--mm-border); border-radius:3px; background:var(--mm-graphite);
+  font-family:var(--mm-head); font-weight:700; font-size:clamp(20px,2.2vw,26px); letter-spacing:.06em; text-transform:uppercase; color:var(--mm-white);
+  transition:border-color var(--mm-t),color var(--mm-t);
+}
+.mm-pill::before{ content:""; width:7px; height:7px; background:var(--mm-yellow); transform:rotate(45deg); }
+.mm-pill:hover{ border-color:var(--mm-yellow); color:var(--mm-yellow); }
+@keyframes mm-marquee{ to{ transform:translateX(-50%); } }
+
+/* ---------- 10. Por qué elegirnos ---------- */
+.mm-why{ display:grid; gap:1px; background:var(--mm-border); border:1px solid var(--mm-border); border-radius:var(--mm-radius); overflow:hidden; }
+@media (min-width:640px){ .mm-why{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px){ .mm-why{ grid-template-columns:repeat(4,1fr); } }
+.mm-why__item{ background:var(--mm-black); padding:40px 30px; position:relative; transition:background var(--mm-t); }
+.mm-why__item:hover{ background:var(--mm-graphite); }
+.mm-why__icon{ width:54px; height:54px; color:var(--mm-yellow); }
+.mm-why__icon svg{ width:100%; height:100%; }
+.mm-why__item h3{ font-size:26px; margin-top:24px; }
+.mm-why__item p{ font-size:15px; margin-top:12px; }
+.mm-why__item::after{ content:""; position:absolute; left:30px; bottom:0; width:40px; height:3px; background:var(--mm-yellow); transition:width .5s var(--mm-ease); }
+.mm-why__item:hover::after{ width:calc(100% - 60px); }
+
+/* ---------- 11. Testimonios ---------- */
+.mm-testi{ background:var(--mm-graphite); }
+.mm-quotes{ display:grid; gap:20px; }
+@media (min-width:900px){ .mm-quotes{ grid-template-columns:repeat(3,1fr); gap:24px; } }
+.mm-quote{
+  position:relative; display:flex; flex-direction:column;
+  background:var(--mm-black); border:1px solid var(--mm-border); border-radius:var(--mm-radius); padding:34px 30px 30px;
+  transition:border-color var(--mm-t),transform .4s var(--mm-ease);
+}
+.mm-quote:hover{ border-color:rgba(255,180,0,.6); transform:translateY(-4px); }
+.mm-quote__mark{ position:absolute; top:18px; right:24px; font-family:Georgia,serif; font-size:90px; line-height:1; color:rgba(255,180,0,.16); }
+.mm-stars{ display:flex; gap:4px; color:var(--mm-yellow); }
+.mm-stars svg{ width:18px; height:18px; }
+.mm-quote blockquote{ margin-top:20px; font-size:16px; color:#d6d8dc; line-height:1.65; flex:1; }
+.mm-quote figcaption{ display:flex; align-items:center; gap:14px; margin-top:26px; padding-top:22px; border-top:1px solid var(--mm-border); }
+.mm-avatar{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:var(--mm-yellow); color:var(--mm-black); font-family:var(--mm-head); font-weight:800; font-size:19px; }
+.mm-quote strong{ display:block; color:var(--mm-white); font-weight:600; font-size:15px; }
+.mm-quote figcaption span{ font-size:13.5px; }
+
+/* ---------- 12. FAQ ---------- */
+.mm-faq-wrap{ display:grid; gap:40px; }
+@media (min-width:1000px){ .mm-faq-wrap{ grid-template-columns:.8fr 1.2fr; gap:80px; } }
+.mm-faq-side .mm-btn{ margin-top:32px; }
+.mm-faq{ border-top:1px solid var(--mm-border); }
+.mm-faq__item{ border-bottom:1px solid var(--mm-border); }
+.mm-faq__q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; text-align:left;
+  padding:26px 0; font-family:var(--mm-head); font-weight:700; font-size:clamp(20px,2.2vw,25px); text-transform:uppercase; color:var(--mm-white); line-height:1.15;
+  transition:color var(--mm-t);
+}
+.mm-faq__q:hover{ color:var(--mm-yellow); }
+.mm-faq__icon{ position:relative; width:36px; height:36px; flex:0 0 36px; border:1px solid var(--mm-border); border-radius:3px; transition:border-color var(--mm-t),background var(--mm-t),transform .4s var(--mm-ease); }
+.mm-faq__icon::before,.mm-faq__icon::after{ content:""; position:absolute; left:50%; top:50%; width:14px; height:2px; margin:-1px 0 0 -7px; background:var(--mm-yellow); transition:transform .4s var(--mm-ease),background var(--mm-t); }
+.mm-faq__icon::after{ transform:rotate(90deg); }
+.mm-faq__q[aria-expanded="true"] .mm-faq__icon{ background:var(--mm-yellow); border-color:var(--mm-yellow); transform:rotate(180deg); }
+.mm-faq__q[aria-expanded="true"] .mm-faq__icon::before,.mm-faq__q[aria-expanded="true"] .mm-faq__icon::after{ background:var(--mm-black); }
+.mm-faq__q[aria-expanded="true"] .mm-faq__icon::after{ transform:rotate(0); }
+.mm-faq__a{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s var(--mm-ease); }
+.mm-faq__a > div{ overflow:hidden; }
+.mm-faq__a p{ padding:0 56px 26px 0; font-size:15.5px; }
+.mm-faq__item.is-open .mm-faq__a{ grid-template-rows:1fr; }
+
+/* ---------- 13. CTA final ---------- */
+.mm-cta{ position:relative; background:var(--mm-yellow); color:var(--mm-black); padding:calc(var(--mm-pad) * .85) 0; clip-path:polygon(0 50px,100% 0,100% 100%,0 100%); overflow:hidden; isolation:isolate; }
+.mm-cta::before{
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.08;
+  background:repeating-linear-gradient(-45deg,#000 0 2px,transparent 2px 18px);
+}
+.mm-cta__inner{ display:grid; gap:32px; align-items:center; padding-top:30px; }
+@media (min-width:1000px){ .mm-cta__inner{ grid-template-columns:1.4fr auto; gap:60px; } }
+.mm-cta h2{ color:var(--mm-black); font-size:clamp(40px,5.8vw,78px); line-height:.92; }
+.mm-cta p{ margin-top:18px; font-size:18px; color:#1d1a10; max-width:620px; font-weight:500; }
+.mm-cta .mm-btn{ width:100%; }
+@media (min-width:600px){ .mm-cta .mm-btn{ width:auto; } }
+
+/* ---------- 14. Contacto ---------- */
+.mm-contact-grid{ display:grid; gap:28px; }
+@media (min-width:1000px){ .mm-contact-grid{ grid-template-columns:1.15fr .85fr; gap:32px; } }
+.mm-form{ background:var(--mm-graphite); border:1px solid var(--mm-border); border-radius:var(--mm-radius); padding:clamp(24px,4vw,44px); }
+.mm-form h3{ font-size:30px; }
+.mm-form > p{ margin-top:8px; font-size:15px; }
+.mm-form__grid{ display:grid; gap:18px; margin-top:28px; }
+@media (min-width:640px){ .mm-form__grid{ grid-template-columns:1fr 1fr; } .mm-field--full{ grid-column:1/-1; } }
+.mm-field label{ display:block; margin-bottom:8px; font-size:12.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#d6d8dc; }
+.mm-field label i{ color:var(--mm-yellow); font-style:normal; }
+.mm-field input,.mm-field select,.mm-field textarea{
+  width:100%; min-height:52px; padding:14px 16px;
+  background:var(--mm-black); border:1px solid var(--mm-border); border-radius:3px;
+  font:inherit; font-size:15.5px; color:var(--mm-white); line-height:1.4;
+  transition:border-color var(--mm-t),box-shadow var(--mm-t);
+  -webkit-appearance:none; appearance:none;
+}
+.mm-field textarea{ min-height:130px; resize:vertical; }
+.mm-field select{ cursor:pointer; padding-right:44px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffb400' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; }
+.mm-field select option{ background:var(--mm-graphite); color:var(--mm-white); }
+.mm-field input::placeholder,.mm-field textarea::placeholder{ color:#80858e; }
+.mm-field input:focus,.mm-field select:focus,.mm-field textarea:focus{ outline:none; border-color:var(--mm-yellow); box-shadow:0 0 0 3px rgba(255,180,0,.18); }
+.mm-field.is-error input,.mm-field.is-error textarea{ border-color:#ff6b5a; }
+.mm-form__foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-top:26px; }
+.mm-form__foot small{ font-size:13px; max-width:300px; }
+@media (max-width:520px){ .mm-form__foot .mm-btn{ width:100%; } }
+.mm-form__msg{ margin-top:14px; font-size:14px; color:#ff8a7c; min-height:1em; }
+
+.mm-info{ display:flex; flex-direction:column; gap:20px; }
+.mm-info__card{ background:var(--mm-graphite); border:1px solid var(--mm-border); border-radius:var(--mm-radius); padding:10px 26px; }
+.mm-info__row{ display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--mm-border); }
+.mm-info__row:last-child{ border-bottom:0; }
+.mm-info__row svg{ width:22px; height:22px; color:var(--mm-yellow); margin-top:2px; }
+.mm-info__row small{ display:block; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--mm-text); }
+.mm-info__row a,.mm-info__row span{ display:block; margin-top:2px; color:var(--mm-white); font-weight:500; font-size:16px; }
+.mm-info__row a{ transition:color var(--mm-t); }
+.mm-info__row a:hover{ color:var(--mm-yellow); }
+.mm-map{ position:relative; flex:1; min-height:280px; border:1px solid var(--mm-border); border-radius:var(--mm-radius); overflow:hidden; background:var(--mm-graphite); }
+.mm-map iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(1) invert(.92) contrast(.9) hue-rotate(180deg); }
+
+/* ---------- 15. Footer ---------- */
+.mm-footer{ background:#08090b; padding:72px 0 0; border-top:1px solid var(--mm-border); }
+.mm-footer__grid{ display:grid; gap:40px; padding-bottom:56px; }
+@media (min-width:640px){ .mm-footer__grid{ grid-template-columns:1fr 1fr; } }
+@media (min-width:1000px){ .mm-footer__grid{ grid-template-columns:1.5fr 1fr 1fr; gap:64px; } }
+.mm-footer p{ font-size:14.5px; margin-top:18px; max-width:360px; }
+.mm-footer h4{ font-size:17px; letter-spacing:.14em; color:var(--mm-white); margin-bottom:18px; }
+.mm-footer ul{ display:grid; gap:10px; }
+.mm-footer li a,.mm-footer li span{ font-size:14.5px; transition:color var(--mm-t); }
+.mm-footer li a:hover{ color:var(--mm-yellow); }
+.mm-footer__bottom{ border-top:1px solid var(--mm-border); padding-top:22px; padding-bottom:26px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-size:13px; }
+
+/* ---------- 16. WhatsApp flotante ---------- */
+.mm-float{
+  position:fixed; right:18px; bottom:18px; z-index:998;
+  width:60px; height:60px; border-radius:50%; display:grid; place-items:center;
+  background:#25d366; color:#fff; box-shadow:0 10px 30px -6px rgba(0,0,0,.6);
+  transition:transform var(--mm-t),opacity var(--mm-t);
+}
+.mm-float svg{ width:30px; height:30px; }
+.mm-float::before{ content:""; position:absolute; inset:0; border-radius:50%; background:#25d366; z-index:-1; animation:mm-pulse 2.4s ease-out infinite; }
+.mm-float:hover{ transform:scale(1.08); }
+.mm-float__tip{
+  position:absolute; right:72px; top:50%; transform:translateY(-50%) translateX(8px);
+  background:var(--mm-white); color:var(--mm-black); font-size:13.5px; font-weight:600; white-space:nowrap;
+  padding:8px 14px; border-radius:4px; opacity:0; pointer-events:none; transition:opacity var(--mm-t),transform var(--mm-t);
+}
+.mm-float:hover .mm-float__tip,.mm-float:focus-visible .mm-float__tip{ opacity:1; transform:translateY(-50%); }
+@keyframes mm-pulse{ 0%{ transform:scale(1); opacity:.55 } 100%{ transform:scale(1.7); opacity:0 } }
+@media (min-width:900px){ .mm-float{ right:28px; bottom:28px; width:64px; height:64px; } }
+
+/* ---------- 17. Animaciones de entrada ---------- */
+.mm-js .mm-reveal{ opacity:0; transform:translateY(30px); transition:opacity .8s var(--mm-ease),transform .8s var(--mm-ease); transition-delay:var(--mm-d,0s); }
+.mm-js .mm-reveal.is-in{ opacity:1; transform:none; }
+.mm-hero .mm-reveal{ transition-duration:1s; }
+
+/* ---------- 18. Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  .mm-site *,.mm-site *::before,.mm-site *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; transition-delay:0s !important; }
+  .mm-js .mm-reveal{ opacity:1; transform:none; }
+  .mm-marquee__track{ animation:none !important; flex-wrap:wrap; width:auto; justify-content:center; }
+  .mm-marquee{ -webkit-mask-image:none; mask-image:none; }
+  .mm-marquee ul[aria-hidden="true"]{ display:none; }
+  .mm-marquee ul{ flex-wrap:wrap; justify-content:center; padding:0 20px; }
+}
+</style>
+
+<div class="mm-site" id="mm-top">
+
+  <!-- ============ SPRITE DE ÍCONOS SVG (propios) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="mm-i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+      <symbol id="mm-i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="mm-i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="mm-i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M7 7l10 10M17 7L7 17"/></symbol>
+      <symbol id="mm-i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+      <!-- Inyector -->
+      <symbol id="mm-i-injector" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2h8v4h-8z"/><path d="M10.5 6h11v6h-11z"/><path d="M21.5 8.5H26"/><path d="M12.5 12h7v9l-1.5 4h-4l-1.5-4z"/><path d="M14.5 25v2.5h3V25"/><path d="M16 29.5v1M12 30l1-1.5M20 30l-1-1.5"/><path d="M14 16h4M14 19h4"/></g></symbol>
+      <!-- Bomba inyectora -->
+      <symbol id="mm-i-pump" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="11" width="19" height="13" rx="1"/><path d="M8 11V6M12.5 11V6M17 11V6"/><path d="M6.5 6h13"/><circle cx="27" cy="17.5" r="3"/><path d="M23 17.5h1"/><path d="M7 24v3h13v-3"/><path d="M8 15.5h11M8 19.5h11"/></g></symbol>
+      <!-- Scanner -->
+      <symbol id="mm-i-scanner" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="20" height="15" rx="1.5"/><path d="M7 15l3-4 3 2.5 4-5.5"/><path d="M9 25h8M13 20v5"/><path d="M23 12h3.5L29 14.5V22h-4"/><path d="M25 22v3h4v-3"/></g></symbol>
+      <!-- Llave / mecánica -->
+      <symbol id="mm-i-wrench" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M19.5 8.5a5.5 5.5 0 0 0-7.2 7.2L4 24l4 4 8.3-8.3a5.5 5.5 0 0 0 7.2-7.2l-3.3 3.3-3.2-.8-.8-3.2z"/><circle cx="7.6" cy="24.4" r="1"/></g></symbol>
+      <!-- Flota / camión -->
+      <symbol id="mm-i-truck" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 8h17v14H2z"/><path d="M19 12h6l4 5v5H19"/><circle cx="8" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/><path d="M22 12v5h7"/><path d="M5 13h6M5 17h9"/></g></symbol>
+      <!-- Freno / disco -->
+      <symbol id="mm-i-brake" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="3.5"/><circle cx="15" cy="10" r=".8" fill="currentColor"/><circle cx="21" cy="19.5" r=".8" fill="currentColor"/><circle cx="9" cy="19.5" r=".8" fill="currentColor"/><path d="M20 4.5a13 13 0 0 1 8 8.5" stroke-width="4" stroke-linecap="butt"/></g></symbol>
+      <!-- Escudo garantía -->
+      <symbol id="mm-i-shield" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-4.8 12-11 14C9.8 27 5 22 5 15V7z"/><path d="M11 16l3.5 3.5L21.5 12"/></g></symbol>
+      <!-- Precisión / objetivo -->
+      <symbol id="mm-i-target" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2" fill="currentColor"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5"/></g></symbol>
+      <!-- Rayo / rapidez -->
+      <symbol id="mm-i-bolt" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M18 2L6 18h9l-2 12 13-17h-9z"/></symbol>
+      <!-- Chip / módulos -->
+      <symbol id="mm-i-chip" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="16" height="16" rx="1"/><rect x="12.5" y="12.5" width="7" height="7"/><path d="M12 3v5M16 3v5M20 3v5M12 24v5M16 24v5M20 24v5M3 12h5M3 16h5M3 20h5M24 12h5M24 16h5M24 20h5"/></g></symbol>
+      <!-- Código / codificación -->
+      <symbol id="mm-i-code" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="1.5"/><path d="M3 10h26"/><path d="M12 15l-4 3.5 4 3.5M20 15l4 3.5-4 3.5M17.5 14l-3 9"/></g></symbol>
+      <!-- Gráfico en vivo -->
+      <symbol id="mm-i-pulse" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="1.5"/><path d="M6 17h5l2.5-6 4 11 2.5-5H26"/></g></symbol>
+      <!-- Pieza / ahorro -->
+      <symbol id="mm-i-gear" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13.5 3h5l.8 3.6 2.4 1 3.1-2 3.5 3.5-2 3.1 1 2.4 3.7.9v5l-3.7.8-1 2.4 2 3.1-3.5 3.5-3.1-2-2.4 1-.8 3.7h-5l-.8-3.7-2.4-1-3.1 2-3.5-3.5 2-3.1-1-2.4L3 18.5v-5l3.7-.9 1-2.4-2-3.1 3.5-3.5 3.1 2 2.4-1z"/><circle cx="16" cy="16" r="4.5"/></g></symbol>
+      <!-- Banco de pruebas -->
+      <symbol id="mm-i-gauge" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 22a12 12 0 1 1 24 0"/><path d="M16 22l6-7"/><circle cx="16" cy="22" r="1.8" fill="currentColor"/><path d="M8 14.5l1.5 1M16 10v2M24 14.5l-1.5 1M4 26h24"/></g></symbol>
+      <!-- Teléfono / mail / reloj / pin -->
+      <symbol id="mm-i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+      <symbol id="mm-i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></g></symbol>
+      <symbol id="mm-i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+      <symbol id="mm-i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ 1. HEADER FIJO ============ -->
+  <header class="mm-header" id="mm-header">
+    <div class="mm-container mm-header__inner">
+      <a href="#mm-top" class="mm-logo" aria-label="Mecánica Mondino, ir al inicio">
+        <span class="mm-logo__name">Mecánica <span>Mondino</span></span>
+        <span class="mm-logo__sub">Inyección Diésel · Camiones</span>
+      </a>
+      <nav class="mm-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#mm-servicios">Servicios</a></li>
+          <li><a href="#mm-inyeccion">Inyección</a></li>
+          <li><a href="#mm-diagnostico">Diagnóstico</a></li>
+          <li><a href="#mm-nosotros">Nosotros</a></li>
+          <li><a href="#mm-contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="mm-header__actions">
+        <a class="mm-btn mm-btn--primary mm-header__cta" href="https://wa.me/543491688008?text=Hola%20Mec%C3%A1nica%20Mondino%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#mm-i-wa"/></svg>WhatsApp
+        </a>
+        <button class="mm-burger" id="mm-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mm-mobile"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú mobile a pantalla completa -->
+  <div class="mm-mobile" id="mm-mobile" aria-hidden="true">
+    <ul>
+      <li><a class="mm-mobile__link" href="#mm-servicios"><small>01</small>Servicios</a></li>
+      <li><a class="mm-mobile__link" href="#mm-inyeccion"><small>02</small>Inyección</a></li>
+      <li><a class="mm-mobile__link" href="#mm-diagnostico"><small>03</small>Diagnóstico</a></li>
+      <li><a class="mm-mobile__link" href="#mm-nosotros"><small>04</small>Nosotros</a></li>
+      <li><a class="mm-mobile__link" href="#mm-contacto"><small>05</small>Contacto</a></li>
+    </ul>
+    <a class="mm-btn mm-btn--primary mm-btn--lg" href="https://wa.me/543491688008?text=Hola%20Mec%C3%A1nica%20Mondino%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Escribinos por WhatsApp
+    </a>
+  </div>
+
+  <main>
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="mm-hero mm-grain" aria-labelledby="mm-hero-title">
+      <div class="mm-hero__bg">
+        <!-- EDITAR: reemplazar por una foto real del taller -->
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=2000&q=75" alt="Mecánico ajustando con llave un motor diésel en el taller" fetchpriority="high">
+      </div>
+      <div class="mm-hero__overlay"></div>
+      <span class="mm-hero__slash" aria-hidden="true"></span>
+      <span class="mm-hero__slash mm-hero__slash--thin" aria-hidden="true"></span>
+
+      <div class="mm-container">
+        <div class="mm-hero__content">
+          <p class="mm-eyebrow mm-reveal">Taller especializado en Ceres, Santa Fe</p>
+          <h1 id="mm-hero-title" class="mm-reveal" style="--mm-d:.1s"><span class="mm-y">Inyección diésel</span> y diagnóstico de camiones</h1>
+          <p class="mm-hero__sub mm-reveal" style="--mm-d:.2s">Reparación de inyectores y bombas inyectoras con prueba en banco, diagnóstico electrónico con scanner original de cada marca y mecánica pesada. Tu camión vuelve a la ruta rápido y con trabajo garantizado.</p>
+          <div class="mm-hero__ctas mm-reveal" style="--mm-d:.3s">
+            <a class="mm-btn mm-btn--primary mm-btn--lg" href="https://wa.me/543491688008?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20mi%20cami%C3%B3n." target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Pedir presupuesto por WhatsApp
+            </a>
+            <a class="mm-btn mm-btn--ghost mm-btn--lg" href="#mm-servicios">Ver servicios <svg class="mm-arrow" aria-hidden="true"><use href="#mm-i-arrow"/></svg></a>
+          </div>
+          <ul class="mm-hero__tags mm-reveal" style="--mm-d:.4s">
+            <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Common rail · Bosch · Delphi · Denso</li>
+            <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Scanner original</li>
+            <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Prueba en banco</li>
+          </ul>
+        </div>
+      </div>
+
+      <a href="#mm-servicios" class="mm-scroll" aria-label="Bajar a servicios"><span class="mm-scroll__mouse"></span>Scroll</a>
+    </section>
+
+    <!-- ============ 3. FRANJA DE DATOS ============ -->
+    <div class="mm-stats">
+      <div class="mm-container">
+        <div class="mm-stats__grid mm-reveal">
+          <div class="mm-stat">
+            <!-- EDITAR: cambiar data-count por los años reales de experiencia -->
+            <div class="mm-stat__num">+<span data-count="20">20</span></div>
+            <div class="mm-stat__label">Años de experiencia</div>
+            <p class="mm-stat__desc">Trabajando con transportistas de la región.</p>
+          </div>
+          <div class="mm-stat">
+            <div class="mm-stat__num"><span data-count="100">100</span>%</div>
+            <div class="mm-stat__label">Scanner original</div>
+            <p class="mm-stat__desc">El equipo de cada marca, no uno genérico.</p>
+          </div>
+          <div class="mm-stat">
+            <div class="mm-stat__num"><span data-count="5">5</span></div>
+            <div class="mm-stat__label">Pasos con prueba en banco</div>
+            <p class="mm-stat__desc">Cada pieza se verifica antes de salir.</p>
+          </div>
+          <div class="mm-stat">
+            <div class="mm-stat__num"><span data-count="100">100</span>%</div>
+            <div class="mm-stat__label">Trabajo garantizado</div>
+            <p class="mm-stat__desc">Respondemos por cada reparación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 4. SERVICIOS ============ -->
+    <section class="mm-section" id="mm-servicios" aria-labelledby="mm-serv-title">
+      <div class="mm-container">
+        <div class="mm-head mm-head--split">
+          <div>
+            <p class="mm-eyebrow mm-reveal">Servicios</p>
+            <h2 class="mm-h2 mm-reveal" id="mm-serv-title" style="--mm-d:.05s">Todo lo que tu camión necesita, <span class="mm-y">en un solo taller</span></h2>
+          </div>
+          <p class="mm-lead mm-reveal" style="--mm-d:.1s">Somos especialistas en inyección diésel y hacemos mecánica integral de camiones. Diagnosticamos con precisión, reparamos lo que hace falta y te entregamos el vehículo probado.</p>
+        </div>
+
+        <div class="mm-cards">
+          <article class="mm-card mm-reveal">
+            <span class="mm-card__num" aria-hidden="true">01</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-injector"/></svg></div>
+            <h3>Inyectores</h3>
+            <p>Reparación, limpieza y calibración de inyectores con prueba en banco y codificación final.</p>
+            <ul class="mm-card__list">
+              <li>Mecánicos y common rail</li>
+              <li>Bosch, Delphi, Denso, Siemens/Continental</li>
+              <li>Bomba-inyector y unidad inyectora</li>
+            </ul>
+          </article>
+          <article class="mm-card mm-reveal" style="--mm-d:.08s">
+            <span class="mm-card__num" aria-hidden="true">02</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-pump"/></svg></div>
+            <h3>Bombas inyectoras</h3>
+            <p>Reparación integral de bombas con repuestos de calidad y calibración según especificación de fábrica.</p>
+            <ul class="mm-card__list">
+              <li>Lineales y rotativas</li>
+              <li>Alta presión common rail</li>
+              <li>Prueba y puesta a punto en banco</li>
+            </ul>
+          </article>
+          <article class="mm-card mm-reveal" style="--mm-d:.16s">
+            <span class="mm-card__num" aria-hidden="true">03</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-scanner"/></svg></div>
+            <h3>Diagnóstico con scanner</h3>
+            <p>Diagnóstico de camiones con scanner original de cada marca para encontrar la falla real desde el primer día.</p>
+            <ul class="mm-card__list">
+              <li>Lectura y borrado de fallas</li>
+              <li>Parámetros en vivo y prueba de actuadores</li>
+              <li>Calibraciones y programaciones</li>
+            </ul>
+          </article>
+          <article class="mm-card mm-reveal">
+            <span class="mm-card__num" aria-hidden="true">04</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-wrench"/></svg></div>
+            <h3>Mecánica general</h3>
+            <p>Reparaciones de motor y tren rodante hechas por gente que conoce el camión de trabajo.</p>
+            <ul class="mm-card__list">
+              <li>Motor y distribución</li>
+              <li>Tren delantero y suspensión</li>
+              <li>Ajustes y puesta a punto</li>
+            </ul>
+          </article>
+          <article class="mm-card mm-reveal" style="--mm-d:.08s">
+            <span class="mm-card__num" aria-hidden="true">05</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-truck"/></svg></div>
+            <h3>Mantenimiento de flotas</h3>
+            <p>Service y mantenimiento preventivo programado para que tus unidades no paren en plena cosecha o en ruta.</p>
+            <ul class="mm-card__list">
+              <li>Plan preventivo por kilometraje</li>
+              <li>Prioridad para empresas y flotas</li>
+              <li>Historial de cada unidad</li>
+            </ul>
+          </article>
+          <article class="mm-card mm-reveal" style="--mm-d:.16s">
+            <span class="mm-card__num" aria-hidden="true">06</span>
+            <div class="mm-card__icon"><svg aria-hidden="true"><use href="#mm-i-brake"/></svg></div>
+            <h3>Frenos y embrague</h3>
+            <p>Revisión y reparación de sistemas de frenos y embrague para trabajar seguro con carga completa.</p>
+            <ul class="mm-card__list">
+              <li>Frenos neumáticos, discos y campanas</li>
+              <li>Cambio y regulación de embrague</li>
+              <li>Control de seguridad antes de la entrega</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="mm-hazard" aria-hidden="true"></div>
+
+    <!-- ============ 5. INYECCIÓN (sección estrella) ============ -->
+    <section class="mm-section mm-inj mm-plate" id="mm-inyeccion" aria-labelledby="mm-inj-title">
+      <div class="mm-container">
+        <div class="mm-split">
+          <div class="mm-media mm-reveal">
+            <span class="mm-media__corner mm-media__corner--tl" aria-hidden="true"></span>
+            <div class="mm-media__frame">
+              <!-- EDITAR: foto real del banco de pruebas o de inyectores -->
+              <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1100&q=75" alt="Primer plano de un motor en revisión para reparación del sistema de inyección" loading="lazy">
+            </div>
+            <span class="mm-media__corner mm-media__corner--br" aria-hidden="true"></span>
+            <div class="mm-media__badge">
+              <svg aria-hidden="true"><use href="#mm-i-gauge"/></svg>
+              <div><strong>Prueba en banco</strong><span>Cada inyector, medido y calibrado</span></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="mm-eyebrow mm-reveal">Nuestra especialidad</p>
+            <h2 class="mm-h2 mm-reveal" id="mm-inj-title" style="--mm-d:.05s">Reparación de inyectores y <span class="mm-y">bombas inyectoras</span></h2>
+            <p class="mm-lead mm-reveal" style="--mm-d:.1s">Un inyector que gotea o una bomba descalibrada te hace perder potencia, gastar más gasoil y dañar el motor. En nuestro taller de Ceres los reparamos, limpiamos y calibramos con prueba en banco, para que el sistema de inyección diésel quede como tiene que estar.</p>
+
+            <div class="mm-types">
+              <div class="mm-type mm-reveal" style="--mm-d:.15s">
+                <h3><svg aria-hidden="true"><use href="#mm-i-injector"/></svg>Inyectores</h3>
+                <ul>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Mecánicos convencionales</li>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Common rail Bosch, Delphi, Denso y Siemens/Continental</li>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Bomba-inyector / unidad inyectora</li>
+                </ul>
+              </div>
+              <div class="mm-type mm-reveal" style="--mm-d:.22s">
+                <h3><svg aria-hidden="true"><use href="#mm-i-pump"/></svg>Bombas</h3>
+                <ul>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Bombas lineales</li>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Bombas rotativas</li>
+                  <li><svg aria-hidden="true"><use href="#mm-i-check"/></svg>Alta presión common rail</li>
+                </ul>
+              </div>
+            </div>
+            <p class="mm-inj__note mm-reveal" style="--mm-d:.28s"><strong>Codificación de inyectores incluida:</strong> cargamos los códigos de corrección en la ECU con el scanner original, así el motor trabaja parejo desde el primer arranque.</p>
+          </div>
+        </div>
+
+        <!-- Proceso en línea de tiempo -->
+        <div class="mm-process">
+          <h3 class="mm-process__title mm-reveal">Cómo trabajamos tu <span class="mm-y">sistema de inyección</span></h3>
+          <ol class="mm-steps" id="mm-steps">
+            <li class="mm-steps__track" aria-hidden="true"><span class="mm-steps__fill"></span></li>
+            <li class="mm-step mm-reveal">
+              <span class="mm-step__dot">01</span>
+              <h4>Diagnóstico</h4>
+              <p>Conectamos el scanner original y revisamos parámetros, caudales de retorno y síntomas.</p>
+            </li>
+            <li class="mm-step mm-reveal" style="--mm-d:.1s">
+              <span class="mm-step__dot">02</span>
+              <h4>Desarmado y limpieza</h4>
+              <p>Desarmamos, limpiamos por ultrasonido y revisamos cada componente con detalle.</p>
+            </li>
+            <li class="mm-step mm-reveal" style="--mm-d:.2s">
+              <span class="mm-step__dot">03</span>
+              <h4>Prueba en banco</h4>
+              <p>Medimos caudal, estanqueidad y pulverización en distintas condiciones de trabajo.</p>
+            </li>
+            <li class="mm-step mm-reveal" style="--mm-d:.3s">
+              <span class="mm-step__dot">04</span>
+              <h4>Calibración</h4>
+              <p>Ajustamos a los valores de fábrica y codificamos los inyectores en la ECU.</p>
+            </li>
+            <li class="mm-step mm-reveal" style="--mm-d:.4s">
+              <span class="mm-step__dot">05</span>
+              <h4>Entrega con garantía</h4>
+              <p>Montamos, probamos el camión funcionando y te lo entregamos con garantía.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. DIAGNÓSTICO CON SCANNER ORIGINAL ============ -->
+    <section class="mm-section mm-diag" id="mm-diagnostico" aria-labelledby="mm-diag-title">
+      <div class="mm-container">
+        <div class="mm-split">
+          <div>
+            <p class="mm-eyebrow mm-reveal">Diagnóstico electrónico</p>
+            <h2 class="mm-h2 mm-reveal" id="mm-diag-title" style="--mm-d:.05s">Scanner original, <span class="mm-y">no genérico</span></h2>
+            <p class="mm-lead mm-reveal" style="--mm-d:.1s">Un scanner genérico lee lo básico. El scanner original de cada marca entra a todos los módulos del camión, muestra los valores reales y permite codificar y programar. Resultado: encontramos la falla exacta y no cambiás piezas de más.</p>
+
+            <div class="mm-compare mm-reveal" style="--mm-d:.15s" role="table" aria-label="Comparación entre scanner original y genérico">
+              <div class="mm-compare__row" role="row">
+                <span class="mm-compare__head" role="columnheader">Función</span>
+                <span class="mm-compare__head mm-compare__head--y" role="columnheader">Original</span>
+                <span class="mm-compare__head" role="columnheader">Genérico</span>
+              </div>
+              <div class="mm-compare__row" role="row">
+                <span role="cell">Acceso a todos los módulos</span>
+                <span role="cell"><svg class="mm-ok" aria-label="Sí"><use href="#mm-i-check"/></svg></span>
+                <span role="cell" class="mm-part">Parcial</span>
+              </div>
+              <div class="mm-compare__row" role="row">
+                <span role="cell">Codificación de inyectores</span>
+                <span role="cell"><svg class="mm-ok" aria-label="Sí"><use href="#mm-i-check"/></svg></span>
+                <span role="cell"><svg class="mm-no" aria-label="No"><use href="#mm-i-x"/></svg></span>
+              </div>
+              <div class="mm-compare__row" role="row">
+                <span role="cell">Parámetros reales en vivo</span>
+                <span role="cell"><svg class="mm-ok" aria-label="Sí"><use href="#mm-i-check"/></svg></span>
+                <span role="cell" class="mm-part">Limitado</span>
+              </div>
+              <div class="mm-compare__row" role="row">
+                <span role="cell">Calibraciones y programaciones</span>
+                <span role="cell"><svg class="mm-ok" aria-label="Sí"><use href="#mm-i-check"/></svg></span>
+                <span role="cell"><svg class="mm-no" aria-label="No"><use href="#mm-i-x"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <ul class="mm-checks">
+              <li class="mm-check mm-reveal">
+                <span class="mm-check__icon"><svg aria-hidden="true"><use href="#mm-i-chip"/></svg></span>
+                <div><h3>Acceso completo a módulos</h3><p>Motor, transmisión, frenos ABS/EBS, tablero y carrocería: leemos y borramos fallas en todo el camión.</p></div>
+              </li>
+              <li class="mm-check mm-reveal" style="--mm-d:.08s">
+                <span class="mm-check__icon"><svg aria-hidden="true"><use href="#mm-i-pulse"/></svg></span>
+                <div><h3>Parámetros en vivo</h3><p>Vemos presión de rail, caudales, temperaturas y sensores mientras el motor trabaja.</p></div>
+              </li>
+              <li class="mm-check mm-reveal" style="--mm-d:.16s">
+                <span class="mm-check__icon"><svg aria-hidden="true"><use href="#mm-i-code"/></svg></span>
+                <div><h3>Codificaciones y programaciones</h3><p>Codificamos inyectores, calibramos componentes y hacemos las programaciones que pide cada marca.</p></div>
+              </li>
+              <li class="mm-check mm-reveal" style="--mm-d:.24s">
+                <span class="mm-check__icon"><svg aria-hidden="true"><use href="#mm-i-bolt"/></svg></span>
+                <div><h3>Prueba de actuadores</h3><p>Activamos válvulas, inyectores y relés uno por uno para confirmar la falla antes de desarmar.</p></div>
+              </li>
+              <li class="mm-check mm-reveal" style="--mm-d:.32s">
+                <span class="mm-check__icon"><svg aria-hidden="true"><use href="#mm-i-gear"/></svg></span>
+                <div><h3>No cambiás piezas de más</h3><p>Un diagnóstico preciso te ahorra plata y días parado: se repara solo lo que está fallando.</p></div>
+              </li>
+            </ul>
+            <div class="mm-diag__cta mm-reveal">
+              <a class="mm-btn mm-btn--primary" href="https://wa.me/543491688008?text=Hola%2C%20quiero%20coordinar%20un%20diagn%C3%B3stico%20con%20scanner%20para%20mi%20cami%C3%B3n." target="_blank" rel="noopener">
+                Coordinar diagnóstico <svg class="mm-arrow" aria-hidden="true"><use href="#mm-i-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. MARCAS ATENDIDAS ============ -->
+    <section class="mm-brands" aria-labelledby="mm-brands-title">
+      <h2 id="mm-brands-title">Marcas que atendemos</h2>
+      <div class="mm-marquee">
+        <div class="mm-marquee__track">
+          <ul>
+            <li class="mm-pill">Mercedes-Benz</li><li class="mm-pill">Scania</li><li class="mm-pill">Volvo</li><li class="mm-pill">Iveco</li>
+            <li class="mm-pill">Ford Cargo</li><li class="mm-pill">Volkswagen</li><li class="mm-pill">Agrale</li><li class="mm-pill">International</li>
+          </ul>
+          <!-- Copia para el loop infinito (oculta a lectores de pantalla) -->
+          <ul aria-hidden="true">
+            <li class="mm-pill">Mercedes-Benz</li><li class="mm-pill">Scania</li><li class="mm-pill">Volvo</li><li class="mm-pill">Iveco</li>
+            <li class="mm-pill">Ford Cargo</li><li class="mm-pill">Volkswagen</li><li class="mm-pill">Agrale</li><li class="mm-pill">International</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. POR QUÉ ELEGIRNOS ============ -->
+    <section class="mm-section" id="mm-nosotros" aria-labelledby="mm-why-title">
+      <div class="mm-container">
+        <div class="mm-head mm-head--split">
+          <div>
+            <p class="mm-eyebrow mm-reveal">Por qué elegirnos</p>
+            <h2 class="mm-h2 mm-reveal" id="mm-why-title" style="--mm-d:.05s">Un taller que entiende <span class="mm-y">que tu camión es tu trabajo</span></h2>
+          </div>
+          <p class="mm-lead mm-reveal" style="--mm-d:.1s">Somos un taller de Ceres dedicado al camión. Sabemos que cada día parado es plata perdida, por eso trabajamos con diagnóstico preciso, equipamiento original y plazos claros desde el primer contacto.</p>
+        </div>
+        <div class="mm-why">
+          <div class="mm-why__item mm-reveal">
+            <div class="mm-why__icon"><svg aria-hidden="true"><use href="#mm-i-injector"/></svg></div>
+            <h3>Especialistas en inyección</h3>
+            <p>Inyectores y bombas son nuestra especialidad, no un servicio más. Conocemos cada sistema a fondo.</p>
+          </div>
+          <div class="mm-why__item mm-reveal" style="--mm-d:.08s">
+            <div class="mm-why__icon"><svg aria-hidden="true"><use href="#mm-i-scanner"/></svg></div>
+            <h3>Equipamiento original</h3>
+            <p>Scanner original de cada marca y banco de pruebas para trabajar con datos reales, no con suposiciones.</p>
+          </div>
+          <div class="mm-why__item mm-reveal" style="--mm-d:.16s">
+            <div class="mm-why__icon"><svg aria-hidden="true"><use href="#mm-i-target"/></svg></div>
+            <h3>Diagnóstico preciso</h3>
+            <p>Encontramos la causa de la falla antes de tocar nada. Pagás por lo que realmente necesita tu camión.</p>
+          </div>
+          <div class="mm-why__item mm-reveal" style="--mm-d:.24s">
+            <div class="mm-why__icon"><svg aria-hidden="true"><use href="#mm-i-bolt"/></svg></div>
+            <h3>Atención rápida</h3>
+            <p>Respuesta ágil por WhatsApp y prioridad para transportistas y flotas que no pueden quedar parados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. TESTIMONIOS ============ -->
+    <!-- NOTA: Testimonios de EJEMPLO (texto demo). Reemplazar por reseñas reales de clientes antes de publicar. -->
+    <section class="mm-section mm-testi mm-grain" aria-labelledby="mm-testi-title">
+      <div class="mm-container">
+        <div class="mm-head mm-head--center">
+          <p class="mm-eyebrow mm-reveal">Testimonios</p>
+          <h2 class="mm-h2 mm-reveal" id="mm-testi-title" style="--mm-d:.05s">Lo que dicen <span class="mm-y">los transportistas</span></h2>
+        </div>
+        <div class="mm-quotes">
+          <figure class="mm-quote mm-reveal">
+            <span class="mm-quote__mark" aria-hidden="true">“</span>
+            <div class="mm-stars" role="img" aria-label="5 de 5 estrellas"><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg></div>
+            <blockquote>El camión había perdido fuerza y humeaba. Le hicieron los inyectores, los probaron en banco y me lo entregaron en el día que me dijeron. Anda como nuevo y gasta menos.</blockquote>
+            <figcaption><span class="mm-avatar" aria-hidden="true">JM</span><div><strong>Juan M.</strong><span>Transportista, Ceres</span></div></figcaption>
+          </figure>
+          <figure class="mm-quote mm-reveal" style="--mm-d:.1s">
+            <span class="mm-quote__mark" aria-hidden="true">“</span>
+            <div class="mm-stars" role="img" aria-label="5 de 5 estrellas"><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg></div>
+            <blockquote>Tenemos ocho unidades y les llevamos todo el mantenimiento. Con el scanner original encuentran la falla rápido y no nos cambian piezas que no hacen falta. Seriedad total.</blockquote>
+            <figcaption><span class="mm-avatar" aria-hidden="true">LR</span><div><strong>Logística R.</strong><span>Empresa de transporte, Rafaela</span></div></figcaption>
+          </figure>
+          <figure class="mm-quote mm-reveal" style="--mm-d:.2s">
+            <span class="mm-quote__mark" aria-hidden="true">“</span>
+            <div class="mm-stars" role="img" aria-label="5 de 5 estrellas"><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg><svg><use href="#mm-i-star"/></svg></div>
+            <blockquote>En plena cosecha se me paró el camión por la bomba. Me atendieron enseguida, me explicaron todo y lo tuve andando a tiempo. Ya saben que son los primeros a los que llamo.</blockquote>
+            <figcaption><span class="mm-avatar" aria-hidden="true">CB</span><div><strong>Carlos B.</strong><span>Productor agropecuario, Hersilia</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. PREGUNTAS FRECUENTES ============ -->
+    <section class="mm-section" aria-labelledby="mm-faq-title">
+      <div class="mm-container mm-faq-wrap">
+        <div class="mm-faq-side">
+          <p class="mm-eyebrow mm-reveal">Preguntas frecuentes</p>
+          <h2 class="mm-h2 mm-reveal" id="mm-faq-title" style="--mm-d:.05s">Lo que más <span class="mm-y">nos consultan</span></h2>
+          <p class="mm-lead mm-reveal" style="--mm-d:.1s">¿No encontrás tu respuesta? Mandanos un mensaje y te asesoramos sin compromiso.</p>
+          <div class="mm-reveal" style="--mm-d:.15s">
+            <a class="mm-btn mm-btn--ghost" href="https://wa.me/543491688008?text=Hola%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Hacer una consulta <svg class="mm-arrow" aria-hidden="true"><use href="#mm-i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="mm-faq mm-reveal" style="--mm-d:.1s">
+          <div class="mm-faq__item">
+            <h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-faq-1" id="mm-faq-1-q">¿Qué síntomas indican que un inyector está fallando?<span class="mm-faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="mm-faq__a" id="mm-faq-1" role="region" aria-labelledby="mm-faq-1-q"><div><p>Los más comunes son pérdida de potencia, humo negro o blanco, mayor consumo de gasoil, arranque difícil, motor que tironea o regula inestable y ruido de golpeteo. Si el tablero marca falla de motor, conviene hacer un diagnóstico con scanner cuanto antes para evitar daños mayores.</p></div></div>
+          </div>
+          <div class="mm-faq__item">
+            <h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-faq-2" id="mm-faq-2-q">¿Cuánto tarda la reparación de inyectores o una bomba?<span class="mm-faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="mm-faq__a" id="mm-faq-2" role="region" aria-labelledby="mm-faq-2-q"><div><p>Depende del tipo de sistema y del estado de las piezas. Una vez hecho el diagnóstico te damos un plazo concreto. Sabemos que el camión parado es plata perdida, así que trabajamos para devolvértelo lo antes posible y te avisamos en cada etapa.</p></div></div>
+          </div>
+          <div class="mm-faq__item">
+            <h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-faq-3" id="mm-faq-3-q">¿Trabajan con flotas y empresas?<span class="mm-faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="mm-faq__a" id="mm-faq-3" role="region" aria-labelledby="mm-faq-3-q"><div><p>Sí. Atendemos empresas de transporte, logística y productores con varias unidades. Armamos planes de mantenimiento preventivo, llevamos el historial de cada camión y damos prioridad de turno para que tu flota no se detenga.</p></div></div>
+          </div>
+          <div class="mm-faq__item">
+            <h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-faq-4" id="mm-faq-4-q">¿Los trabajos tienen garantía?<span class="mm-faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="mm-faq__a" id="mm-faq-4" role="region" aria-labelledby="mm-faq-4-q"><div><p>Sí, todos nuestros trabajos están garantizados. Cada inyector y cada bomba pasa por prueba en banco antes de montarse, y el camión se prueba funcionando antes de la entrega. Te explicamos las condiciones de la garantía al entregarte el vehículo.</p></div></div>
+          </div>
+          <div class="mm-faq__item">
+            <h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-faq-5" id="mm-faq-5-q">¿Qué marcas de camiones atienden?<span class="mm-faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="mm-faq__a" id="mm-faq-5" role="region" aria-labelledby="mm-faq-5-q"><div><p>Trabajamos con Mercedes-Benz, Scania, Volvo, Iveco, Ford Cargo, Volkswagen, Agrale e International. También atendemos maquinaria agrícola con motores diésel. Si tenés otra marca, consultanos por WhatsApp.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11. CTA FINAL ============ -->
+    <section class="mm-cta" aria-labelledby="mm-cta-title">
+      <div class="mm-container mm-cta__inner">
+        <div>
+          <h2 id="mm-cta-title" class="mm-reveal">¿Tu camión perdió potencia, humea o consume de más?</h2>
+          <p class="mm-reveal" style="--mm-d:.1s">Puede ser la inyección. Escribinos, contanos qué le pasa y te decimos cómo seguimos.</p>
+        </div>
+        <div class="mm-reveal" style="--mm-d:.2s">
+          <a class="mm-btn mm-btn--dark mm-btn--lg" href="https://wa.me/543491688008?text=Hola%2C%20mi%20cami%C3%B3n%20tiene%20un%20problema%20y%20quiero%20consultar." target="_blank" rel="noopener">
+            <svg aria-hidden="true" style="color:#25d366"><use href="#mm-i-wa"/></svg>Consultar por WhatsApp <svg class="mm-arrow" aria-hidden="true"><use href="#mm-i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12. CONTACTO ============ -->
+    <section class="mm-section" id="mm-contacto" aria-labelledby="mm-contact-title">
+      <div class="mm-container">
+        <div class="mm-head">
+          <p class="mm-eyebrow mm-reveal">Contacto</p>
+          <h2 class="mm-h2 mm-reveal" id="mm-contact-title" style="--mm-d:.05s">Pedí tu presupuesto <span class="mm-y">hoy</span></h2>
+          <p class="mm-lead mm-reveal" style="--mm-d:.1s">Completá el formulario y se abre WhatsApp con tu consulta lista para enviar. Te respondemos a la brevedad.</p>
+        </div>
+
+        <div class="mm-contact-grid">
+          <form class="mm-form mm-reveal" id="mm-form" novalidate>
+            <h3>Consulta rápida</h3>
+            <p>Los campos con <span class="mm-y">*</span> son obligatorios.</p>
+            <div class="mm-form__grid">
+              <div class="mm-field">
+                <label for="mm-nombre">Nombre <i>*</i></label>
+                <input id="mm-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+              </div>
+              <div class="mm-field">
+                <label for="mm-tel">Teléfono <i>*</i></label>
+                <input id="mm-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej: 3491 123456" required>
+              </div>
+              <div class="mm-field">
+                <label for="mm-camion">Marca / modelo del camión</label>
+                <input id="mm-camion" name="camion" type="text" placeholder="Ej: Scania R450 2015">
+              </div>
+              <div class="mm-field">
+                <label for="mm-servicio">Servicio</label>
+                <select id="mm-servicio" name="servicio">
+                  <option value="Inyectores">Inyectores</option>
+                  <option value="Bomba inyectora">Bomba inyectora</option>
+                  <option value="Diagnóstico con scanner">Diagnóstico con scanner</option>
+                  <option value="Mecánica general">Mecánica general</option>
+                  <option value="Mantenimiento de flota">Mantenimiento de flota</option>
+                  <option value="Frenos y embrague">Frenos y embrague</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="mm-field mm-field--full">
+                <label for="mm-consulta">Consulta <i>*</i></label>
+                <textarea id="mm-consulta" name="consulta" placeholder="Contanos qué síntomas tiene el camión (pérdida de potencia, humo, consumo, falla en tablero...)" required></textarea>
+              </div>
+            </div>
+            <div class="mm-form__foot">
+              <small>Al enviar se abre WhatsApp con tus datos. No guardamos información en este sitio.</small>
+              <button type="submit" class="mm-btn mm-btn--primary">
+                <svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Enviar por WhatsApp
+              </button>
+            </div>
+            <p class="mm-form__msg" id="mm-form-msg" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div class="mm-info mm-reveal" style="--mm-d:.1s">
+            <div class="mm-info__card">
+              <div class="mm-info__row"><svg aria-hidden="true"><use href="#mm-i-phone"/></svg><div><small>Teléfono / WhatsApp</small><a href="https://wa.me/543491688008" target="_blank" rel="noopener">3491 688008</a></div></div>
+              <!-- EDITAR: reemplazar [EMAIL] por el correo real (también en el href) -->
+              <div class="mm-info__row"><svg aria-hidden="true"><use href="#mm-i-mail"/></svg><div><small>Email</small><a href="mailto:[EMAIL]">[EMAIL]</a></div></div>
+              <!-- EDITAR: reemplazar [HORARIOS] por los horarios reales -->
+              <div class="mm-info__row"><svg aria-hidden="true"><use href="#mm-i-clock"/></svg><div><small>Horarios</small><span>[HORARIOS]</span></div></div>
+              <div class="mm-info__row"><svg aria-hidden="true"><use href="#mm-i-pin"/></svg><div><small>Ubicación</small><span>Ceres, Santa Fe, Argentina</span></div></div>
+            </div>
+            <div class="mm-map">
+              <iframe title="Mapa de ubicación de Mecánica Mondino en Ceres, Santa Fe" src="https://maps.google.com/maps?q=Ceres,%20Santa%20Fe,%20Argentina&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 13. FOOTER ============ -->
+  <div class="mm-hazard" aria-hidden="true"></div>
+  <footer class="mm-footer">
+    <div class="mm-container">
+      <div class="mm-footer__grid">
+        <div>
+          <a href="#mm-top" class="mm-logo" aria-label="Mecánica Mondino, volver arriba">
+            <span class="mm-logo__name">Mecánica <span>Mondino</span></span>
+            <span class="mm-logo__sub">Inyección Diésel · Camiones</span>
+          </a>
+          <p>Taller especializado en inyección diésel, diagnóstico con scanner original y mecánica pesada para camiones y maquinaria en Ceres y la región.</p>
+        </div>
+        <div>
+          <h4>Links rápidos</h4>
+          <ul>
+            <li><a href="#mm-servicios">Servicios</a></li>
+            <li><a href="#mm-inyeccion">Inyección diésel</a></li>
+            <li><a href="#mm-diagnostico">Diagnóstico con scanner</a></li>
+            <li><a href="#mm-nosotros">Nosotros</a></li>
+            <li><a href="#mm-contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="https://wa.me/543491688008" target="_blank" rel="noopener">WhatsApp: 3491 688008</a></li>
+            <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+            <li><span>[HORARIOS]</span></li>
+            <li><span>Ceres, Santa Fe, Argentina</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mm-container mm-footer__bottom">
+      <span>© 2026 Mecánica Mondino · Ceres, Santa Fe</span>
+      <span>Inyección diésel · Diagnóstico · Mecánica pesada</span>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="mm-float" href="https://wa.me/543491688008?text=Hola%20Mec%C3%A1nica%20Mondino%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg aria-hidden="true"><use href="#mm-i-wa"/></svg>
+    <span class="mm-float__tip">¿Consultas? Escribinos</span>
+  </a>
+</div>
+
+<script>
+/* ============================================================
+   MECÁNICA MONDINO — Interacciones (vanilla JS, sin librerías)
+   ============================================================ */
+(function () {
+  var site = document.querySelector('.mm-site');
+  if (!site) return;
+  site.classList.add('mm-js');
+
+  var WA_NUMBER = '543491688008';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Header: transparente → sólido al scrollear --- */
+  var header = document.getElementById('mm-header');
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 40); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* --- Menú mobile --- */
+  var burger = document.getElementById('mm-burger');
+  var mobile = document.getElementById('mm-mobile');
+  function setMenu(open) {
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mobile.classList.toggle('is-open', open);
+    mobile.setAttribute('aria-hidden', !open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  mobile.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mobile.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+
+  /* --- Scroll suave a anclas internas, compensando el header fijo --- */
+  site.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href');
+    var target = id === '#mm-top' ? site : site.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    var y = target.getBoundingClientRect().top + window.scrollY - (id === '#mm-top' ? 0 : 70);
+    window.scrollTo({ top: Math.max(y, 0), behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* --- Contadores numéricos --- */
+  function runCounter(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = end; return; }
+    var dur = 1600, start = null;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+
+  /* --- Fade-up escalonado + timeline + contadores (IntersectionObserver) --- */
+  var revealEls = site.querySelectorAll('.mm-reveal, .mm-steps');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        en.target.querySelectorAll('[data-count]').forEach(runCounter);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* --- FAQ acordeón --- */
+  site.querySelectorAll('.mm-faq__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.mm-faq__item');
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      site.querySelectorAll('.mm-faq__item.is-open').forEach(function (other) {
+        if (other !== item) { other.classList.remove('is-open'); other.querySelector('.mm-faq__q').setAttribute('aria-expanded', 'false'); }
+      });
+      item.classList.toggle('is-open', !open);
+      btn.setAttribute('aria-expanded', !open);
+    });
+  });
+
+  /* --- Formulario → WhatsApp (sin backend) --- */
+  var form = document.getElementById('mm-form');
+  var msg = document.getElementById('mm-form-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, ok = true, first = null;
+    ['nombre', 'telefono', 'consulta'].forEach(function (n) {
+      var field = f[n], wrap = field.closest('.mm-field'), empty = !field.value.trim();
+      wrap.classList.toggle('is-error', empty);
+      field.setAttribute('aria-invalid', empty);
+      if (empty) { ok = false; if (!first) first = field; }
+    });
+    if (!ok) { msg.textContent = 'Completá nombre, teléfono y consulta para poder enviarte la respuesta.'; first.focus(); return; }
+    msg.textContent = '';
+    var text =
+      'Hola Mecánica Mondino, quiero hacer una consulta.\n\n' +
+      '*Nombre:* ' + f.nombre.value.trim() + '\n' +
+      '*Teléfono:* ' + f.telefono.value.trim() + '\n' +
+      (f.camion.value.trim() ? '*Camión:* ' + f.camion.value.trim() + '\n' : '') +
+      '*Servicio:* ' + f.servicio.value + '\n' +
+      '*Consulta:* ' + f.consulta.value.trim();
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+  form.addEventListener('input', function (e) {
+    var wrap = e.target.closest('.mm-field');
+    if (wrap && e.target.value.trim()) { wrap.classList.remove('is-error'); e.target.removeAttribute('aria-invalid'); }
+  });
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ▲▲▲  HASTA ACÁ PARA EL WIDGET HTML DE ELEMENTOR  ▲▲▲
+     ═══════════════════════════════════════════════════════════════ -->
+
+</body>
+</html>
