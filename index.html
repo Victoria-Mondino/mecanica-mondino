@@ -515,6 +515,10 @@
 @media (min-width:800px){ .mm-footer__grid{ grid-template-columns:1.4fr 1fr 1fr auto; } }
 .mm-footer__grid ul{ display:grid; gap:6px; align-content:start; }
 .mm-footer__grid a:hover{ color:var(--mm-y); }
+.mm-credit{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:16px; font-family:var(--mm-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mm-mute); }
+.mm-credit b{ font-weight:400; color:var(--mm-white); }
+.mm-site .mm-credit a{ color:var(--mm-y); border-bottom:1px solid rgba(255,180,0,.35); padding-bottom:1px; transition:border-color .3s ease; }
+.mm-site .mm-credit a:hover{ border-color:var(--mm-y); }
 .mm-footer__bot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; border-top:1px solid var(--mm-line); margin-top:40px; padding-top:20px; color:var(--mm-mute); }
 
 /* ---------- 14. Movimiento reducido ---------- */
@@ -1056,6 +1060,7 @@
         <ul class="mm-mono"><li>29°52′S 61°57′O</li><li><a href="#mm-top">Volver arriba ↑</a></li></ul>
       </div>
       <div class="mm-footer__bot mm-mono"><span>© 2026 Mecánica Mondino · Ceres, Santa Fe</span><span>Inyección · Electrónica · Diagnóstico</span></div>
+      <p class="mm-credit"><span>Sitio desarrollado por <b>Victoria Mondino</b></span><a href="https://portfolio-8eyn.vercel.app" target="_blank" rel="noopener">Portfolio ↗</a></p>
     </div>
   </footer>
 </div>
