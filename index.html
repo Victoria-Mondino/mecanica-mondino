@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SEO sugerido (en Elementor cargalo desde Yoast / Rank Math, no desde este widget) -->
 <title>Reparación de Inyectores en Ceres | Mecánica Mondino · Inyección Diésel</title>
-<meta name="description" content="Taller especializado en inyección diésel y camiones en Ceres, Santa Fe. Reparación de inyectores y bombas, prueba en banco y diagnóstico con scanner original Scania, Mercedes-Benz, Volvo e Iveco. Consultá por WhatsApp.">
+<meta name="description" content="Taller especializado en inyección diésel y camiones en Ceres, Santa Fe. Reparación de inyectores y bombas, prueba en banco y electrónica y diagnóstico computarizado con scanner original Scania, Mercedes-Benz e Iveco. Consultá por WhatsApp.">
 </head>
 <body style="margin:0;background:#08090b;">
 
@@ -365,6 +365,28 @@
 @keyframes mm-marq{ to{ transform:translateX(-50%); } }
 
 /* ---------- 9. Galería ---------- */
+/* Trabajos (mosaico) */
+.mm-works{ display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; grid-auto-flow:dense; gap:10px; margin-top:56px; }
+@media (min-width:900px){ .mm-works{ grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; gap:14px; } }
+.mm-work{ position:relative; overflow:hidden; margin:0; grid-row:span 2; border:1px solid var(--mm-line); background:#15161a; }
+.mm-work--big{ grid-column:span 2; }
+.mm-work .mm-ht{ position:absolute; inset:0; }
+.mm-work .mm-ht img{ transition:filter .7s var(--mm-ease),transform 1.2s var(--mm-ease); }
+.mm-work .mm-ht::after{ transition:opacity .7s var(--mm-ease); }
+.mm-work::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,transparent 45%,rgba(8,9,11,.88)); pointer-events:none; }
+.mm-work figcaption{ position:absolute; left:16px; right:16px; bottom:14px; z-index:2; }
+.mm-work figcaption small{ display:block; font-family:var(--mm-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mm-y); margin-bottom:6px; }
+.mm-work figcaption strong{ display:block; font-family:var(--mm-display); font-weight:500; font-size:clamp(16px,1.4vw,21px); letter-spacing:-.02em; line-height:1.15; color:var(--mm-white); }
+@media (hover:hover){ .mm-work:hover .mm-ht img{ filter:grayscale(0) contrast(1.05) brightness(.95); transform:scale(1.04); } .mm-work:hover .mm-ht::after{ opacity:0; } }
+@media (hover:none){ .mm-work.is-in .mm-ht img{ filter:grayscale(.1) contrast(1.05) brightness(.92); } .mm-work.is-in .mm-ht::after{ opacity:0; } }
+.mm-work--cta{ display:flex; flex-direction:column; justify-content:space-between; padding:20px; background:var(--mm-y); color:#0b0b0b; border-color:var(--mm-y); text-decoration:none; }
+.mm-work--cta::before{ display:none; }
+.mm-work--cta small{ font-family:var(--mm-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; }
+.mm-work--cta strong{ font-family:var(--mm-display); font-weight:500; font-size:clamp(22px,2.1vw,32px); letter-spacing:-.035em; line-height:1.02; }
+.mm-work--cta span{ display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:14px; }
+.mm-work--cta svg{ width:18px; height:18px; }
+.mm-work--cta:hover{ background:#ffc533; }
+@media (max-width:520px){ .mm-work figcaption{ left:12px; right:12px; bottom:10px; } .mm-work--cta{ padding:14px; } }
 /* Banco en video */
 .mm-bench{ display:grid; gap:40px; align-items:end; }
 @media (min-width:1000px){ .mm-bench{ grid-template-columns:1fr 1.25fr; gap:64px; } }
@@ -388,7 +410,7 @@
 @media (min-width:900px){ .mm-who{ grid-template-columns:1.05fr 1fr; gap:72px; } }
 .mm-who__img{ position:relative; aspect-ratio:1/1; border:1px solid var(--mm-line); }
 .mm-who__img .mm-ht{ position:absolute; inset:0; }
-.mm-who__img .mm-ht img{ object-position:60% 40%; transition:filter 1.2s var(--mm-ease),transform 1.6s var(--mm-ease); transform:scale(1.04); }
+.mm-who__img .mm-ht img{ object-position:50% 50%; transition:filter 1.2s var(--mm-ease),transform 1.6s var(--mm-ease); transform:scale(1.04); }
 .mm-who__img.is-in .mm-ht img{ filter:grayscale(.15) contrast(1.05) brightness(.95); transform:scale(1); }
 .mm-who__img.is-in .mm-ht::after{ opacity:0; transition:opacity 1.2s var(--mm-ease); }
 .mm-who__hud{ position:absolute; left:16px; bottom:16px; z-index:2; display:flex; align-items:center; gap:10px; padding:9px 14px; background:rgba(8,9,11,.82); border:1px solid rgba(255,255,255,.12); font-family:var(--mm-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mm-white); }
@@ -581,7 +603,7 @@
             <h1 id="mm-h1" class="mm-rv" style="--d:.1s"><span class="mm-y">Inyección diésel</span> y diagnóstico de camiones</h1>
           </div>
           <div class="mm-hero__side mm-rv" style="--d:.25s">
-            <p>Reparación de inyectores y bombas con prueba en banco, diagnóstico con el scanner original de Scania, Mercedes-Benz, Volvo, Iveco y más, y mecánica pesada. Tu camión vuelve a la ruta con trabajo garantizado.</p>
+            <p>Reparación de inyectores y bombas con prueba en banco, electrónica y diagnóstico computarizado con el scanner original de Scania, Mercedes-Benz, Iveco y más. Tu camión vuelve a la ruta con trabajo garantizado.</p>
             <div class="mm-hero__ctas">
               <a class="mm-pill mm-pill--y mm-pill--lg" href="https://wa.me/543491688008?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20mi%20cami%C3%B3n." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Pedir presupuesto por WhatsApp</a>
               <a class="mm-pill mm-pill--line mm-pill--lg" href="#mm-servicios">Ver servicios <svg class="mm-ar" aria-hidden="true"><use href="#mm-i-ar"/></svg></a>
@@ -603,11 +625,11 @@
           <p class="mm-mani__text" id="mm-mani-text" data-y="Se hizo para la ruta.">Un inyector que gotea te roba potencia, gasoil y motor. Nosotros no adivinamos: conectamos el scanner original de la marca, desarmamos, medimos en banco y calibramos al valor de fábrica. Tu camión no se hizo para estar parado. Se hizo para la ruta.</p>
           <div class="mm-mani__note">
             <p class="mm-tag"><b>[02]</b>Manifiesto</p>
-            <p>Especialistas en inyección diésel para transportistas, flotas, empresas de logística y productores de Ceres y la región.</p>
+            <p>Especialistas en inyección electrónica para transportistas, flotas, empresas de logística y productores de Ceres y la región.</p>
             <div class="mm-stats">
               <!-- EDITAR: años reales de experiencia en data-count -->
               <div class="mm-stat"><strong>+<span data-count="20">20</span></strong><span class="mm-mono">Años de oficio</span></div>
-              <div class="mm-stat"><strong><span data-count="8">8</span></strong><span class="mm-mono">Marcas con scanner original</span></div>
+              <div class="mm-stat"><strong><span data-count="7">7</span></strong><span class="mm-mono">Marcas con scanner original</span></div>
             </div>
           </div>
         </div>
@@ -620,9 +642,9 @@
         <div class="mm-sec__head">
           <div>
             <p class="mm-tag mm-rv"><b>[03]</b>Servicios</p>
-            <h2 class="mm-h2 mm-rv" id="mm-serv-h" style="--d:.08s">Todo lo que tu camión necesita. <span class="mm-y">Un solo taller.</span></h2>
+            <h2 class="mm-h2 mm-rv" id="mm-serv-h" style="--d:.08s">Hacemos una sola cosa. <span class="mm-y">Y la hacemos bien.</span></h2>
           </div>
-          <p class="mm-lead mm-rv" style="--d:.15s">Especialistas en inyección diésel con mecánica integral de camiones. Diagnosticamos con precisión, reparamos lo que hace falta y entregamos el vehículo probado.</p>
+          <p class="mm-lead mm-rv" style="--d:.15s">Nos dedicamos solamente a inyección electrónica, electrónica y diagnóstico computarizado. Por eso tenemos el banco de pruebas, los scanners de cada marca y la experiencia que un taller general no tiene.</p>
         </div>
 
         <ol class="mm-index">
@@ -638,29 +660,17 @@
             <p>Reparación integral con repuestos de calidad y puesta a punto según especificación de fábrica.</p>
             <ul><li>Lineales</li><li>Rotativas</li><li>Alta presión CR</li><li>Banco de pruebas</li></ul>
           </li>
-          <li class="mm-row mm-rv" data-img="img/diagnostico-kess.webp">
-            <span class="mm-row__n">03</span>
-            <h3>Diagnóstico con scanner</h3>
-            <p>Scanner original de cada marca para encontrar la falla real desde el primer día, sin cambiar piezas de más.</p>
-            <ul><li>Lectura y borrado de fallas</li><li>Parámetros en vivo</li><li>Actuadores</li><li>Programaciones</li></ul>
-          </li>
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=700&q=60">
-            <span class="mm-row__n">04</span>
-            <h3>Mecánica general</h3>
-            <p>Reparaciones de motor y tren rodante hechas por gente que conoce el camión de trabajo.</p>
-            <ul><li>Motor</li><li>Tren delantero</li><li>Suspensión</li></ul>
-          </li>
           <li class="mm-row mm-rv" data-img="img/diagnostico-en-campo.webp">
-            <span class="mm-row__n">05</span>
-            <h3>Mantenimiento de flotas</h3>
-            <p>Service y mantenimiento preventivo programado para que tus unidades no paren en plena cosecha ni en ruta.</p>
-            <ul><li>Plan por kilometraje</li><li>Prioridad de turno</li><li>Historial por unidad</li></ul>
+            <span class="mm-row__n">03</span>
+            <h3>Diagnóstico computarizado</h3>
+            <p>Scanner original de cada marca para encontrar la falla real desde el primer día, sin cambiar piezas de más.</p>
+            <ul><li>Lectura y borrado de fallas</li><li>Parámetros en vivo</li><li>Prueba de actuadores</li><li>7 marcas</li></ul>
           </li>
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1708449474154-e76585464b5e?auto=format&fit=crop&w=700&q=60">
-            <span class="mm-row__n">06</span>
-            <h3>Frenos y embrague</h3>
-            <p>Revisión y reparación de frenos y embrague para trabajar seguro con carga completa.</p>
-            <ul><li>Frenos neumáticos</li><li>Discos y campanas</li><li>Embrague</li></ul>
+          <li class="mm-row mm-rv" data-img="img/diagnostico-kess.webp">
+            <span class="mm-row__n">04</span>
+            <h3>Electrónica</h3>
+            <p>Lectura y programación de centralitas, codificación de inyectores y control de sensores y actuadores del sistema de inyección.</p>
+            <ul><li>Lectura de ECU</li><li>Programación</li><li>Codificación</li><li>Sensores y actuadores</li></ul>
           </li>
         </ol>
       </div>
@@ -784,6 +794,31 @@
       </div>
     </section>
 
+    <!-- ============ TRABAJOS (fotos reales) ============ -->
+    <!-- En Elementor: subir las fotos a Medios y pegar acá sus URLs -->
+    <section class="mm-sec" id="mm-trabajos" data-label="Trabajos" aria-labelledby="mm-works-h" style="padding-top:0">
+      <div class="mm-wrap">
+        <div class="mm-sec__head">
+          <div>
+            <p class="mm-tag mm-rv"><b>[—]</b>Trabajos</p>
+            <h2 class="mm-h2 mm-rv" id="mm-works-h" style="--d:.08s">Fotos del taller, <span class="mm-y">no de internet.</span></h2>
+          </div>
+          <p class="mm-lead mm-rv" style="--d:.15s">Trabajos reales hechos en Ceres: inyectores, bombas, lectura de centralitas y diagnóstico con scanner original, desde que entra la pieza hasta que sale probada.</p>
+        </div>
+        <div class="mm-works">
+          <figure class="mm-work mm-rv mm-work--big"><div class="mm-ht"><img src="img/laboratorio-inyectores.webp" alt="Inyectores sobre la mesa con el banco de pruebas y su monitor de fondo" loading="lazy" style="object-position:50% 55%"></div><figcaption><small>T-01 · Banco y monitoreo</small><strong>Laboratorio de inyección</strong></figcaption></figure>
+          <figure class="mm-work mm-rv"><div class="mm-ht"><img src="img/diagnostico-kess.webp" alt="Notebook leyendo la ECU de un camión Mercedes-Benz con el equipo KESS" loading="lazy"></div><figcaption><small>T-02 · Mercedes-Benz</small><strong>Lectura de ECU</strong></figcaption></figure>
+          <figure class="mm-work mm-rv"><div class="mm-ht"><img src="img/inyectores-desarmado.webp" alt="Cuatro inyectores desarmados con todas sus piezas sobre la mesa" loading="lazy"></div><figcaption><small>T-03 · Desarmado</small><strong>Inyectores pieza por pieza</strong></figcaption></figure>
+          <figure class="mm-work mm-rv"><div class="mm-ht"><img src="img/limpieza-ultrasonido.webp" alt="Batea de limpieza por ultrasonido con piezas de inyección" loading="lazy"></div><figcaption><small>T-04 · Antes de armar</small><strong>Limpieza por ultrasonido</strong></figcaption></figure>
+          <figure class="mm-work mm-rv"><div class="mm-ht"><img src="img/banco-common-rail.webp" alt="Inyector common rail montado en el banco de pruebas" loading="lazy"></div><figcaption><small>T-05 · Prueba y medición</small><strong>Inyector en banco CR</strong></figcaption></figure>
+          <figure class="mm-work mm-rv mm-work--big"><div class="mm-ht"><img src="img/emanuel-mondino.webp" alt="Emanuel Mondino con el scanner conectado a un camión" loading="lazy" style="object-position:60% 40%"></div><figcaption><small>T-06 · Diagnóstico</small><strong>Scanner conectado al camión</strong></figcaption></figure>
+          <figure class="mm-work mm-rv mm-work--big"><div class="mm-ht"><img src="img/diagnostico-en-campo.webp" alt="Emanuel Mondino con el carro de diagnóstico junto a un camión MAN" loading="lazy" style="object-position:35% 60%"></div><figcaption><small>T-07 · MAN</small><strong>Diagnóstico al pie del camión</strong></figcaption></figure>
+          <figure class="mm-work mm-rv"><div class="mm-ht"><img src="img/inyectores-entrega.webp" alt="Cuatro inyectores reparados junto al sobre de Mondino Inyección Electrónica" loading="lazy"></div><figcaption><small>T-08 · Con garantía</small><strong>Listos para entregar</strong></figcaption></figure>
+          <a class="mm-work mm-work--cta mm-rv" href="https://wa.me/543491688008?text=Hola%2C%20vi%20los%20trabajos%20en%20la%20web%20y%20quiero%20consultar%20por%20mi%20cami%C3%B3n." target="_blank" rel="noopener"><small>¿Tu camión es el próximo?</small><strong>Mandanos los síntomas y te decimos qué revisar.</strong><span><svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Escribir por WhatsApp</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 7. DIAGNÓSTICO: scanner original por marca ============ -->
     <section class="mm-sec" id="mm-diagnostico" data-label="Diagnóstico" aria-labelledby="mm-diag-h">
       <div class="mm-wrap">
@@ -803,7 +838,6 @@
           <div class="mm-brands-list" role="tablist" aria-label="Scanner original por marca">
             <button class="mm-brand is-on" role="tab" aria-selected="true" data-brand="Scania" data-soft="SDP3" data-full="Scania Diagnos &amp; Programmer 3" data-mods="EMS · Motor|COO · Coordinador|GMS · Caja Opticruise|EBS · Frenos|ICL · Tablero" data-tags="Codificación de inyectores|Calibraciones|Programación de parámetros"><span><strong>Scania</strong><small>SDP3</small></span><i></i></button>
             <button class="mm-brand" role="tab" aria-selected="false" data-brand="Mercedes-Benz" data-soft="XENTRY" data-full="Star Diagnosis · Mercedes-Benz Trucks" data-mods="MR / PLD · Motor|FR · Vehículo|GS · Caja|EBS · Frenos|INS · Tablero" data-tags="Códigos de inyectores|Regeneración forzada|Programaciones"><span><strong>Mercedes-Benz</strong><small>XENTRY · Star Diagnosis</small></span><i></i></button>
-            <button class="mm-brand" role="tab" aria-selected="false" data-brand="Volvo" data-soft="Tech Tool" data-full="Volvo Premium Tech Tool" data-mods="EECU · Motor|VECU · Vehículo|TECU · I-Shift|EBS · Frenos|IC · Tablero" data-tags="Prueba de cilindros|Calibración de inyectores|Programación"><span><strong>Volvo</strong><small>Tech Tool</small></span><i></i></button>
             <button class="mm-brand" role="tab" aria-selected="false" data-brand="Iveco" data-soft="E.A.SY." data-full="Iveco Electronic Advanced System" data-mods="EDC · Motor|VCM · Vehículo|TCU · Caja|EBS · Frenos|IC · Tablero" data-tags="Códigos de inyectores|Test de compresión|Parametrización"><span><strong>Iveco</strong><small>E.A.SY.</small></span><i></i></button>
             <button class="mm-brand" role="tab" aria-selected="false" data-brand="Ford · VW · Agrale · International" data-soft="INSITE" data-full="Cummins INSITE · motores Cummins / MWM" data-mods="ECM · Motor|Postratamiento|Sensores|Inyección CR|Historial de fallas" data-tags="Corte de cilindros|Calibración ECM|Ajuste de parámetros"><span><strong>Ford · VW · Agrale · Int.</strong><small>Cummins INSITE · MWM</small></span><i></i></button>
             <button class="mm-brand" role="tab" aria-selected="false" data-brand="Bosch common rail" data-soft="ESI[tronic]" data-full="Bosch KTS · sistemas common rail" data-mods="EDC · Common rail|CP · Bomba alta presión|CRI · Inyectores|Sensor de rail|Válvula reguladora" data-tags="Clasificación IMA / QR|Test de caudal|Diagnóstico CR"><span><strong>Bosch common rail</strong><small>KTS · ESI[tronic]</small></span><i></i></button>
@@ -842,11 +876,11 @@
       </div>
     </section>
 
-    <!-- ============ 8. SEÑAL DE INYECCIÓN: 8 marcas ============ -->
+    <!-- ============ 8. SEÑAL DE INYECCIÓN: 7 marcas ============ -->
     <section class="mm-wave" id="mm-wave" data-label="Marcas" aria-labelledby="mm-wave-h">
       <div class="mm-wave__stick">
         <div class="mm-wave__bg mm-ht" aria-hidden="true"><img src="https://images.unsplash.com/photo-1720759043544-4d43459f3388?auto=format&fit=crop&w=1800&q=60" alt="" loading="lazy"></div>
-        <h2 class="mm-wave__h" id="mm-wave-h">8 marcas y ninguna se diagnostica igual.</h2>
+        <h2 class="mm-wave__h" id="mm-wave-h">7 marcas y ninguna se diagnostica igual.</h2>
         <svg viewBox="0 0 1100 320" aria-hidden="true">
           <path class="mm-wave__ghost" id="mm-wave-ghost" d="M0 250"/>
           <path class="mm-wave__path" id="mm-wave-path" d="M0 250"/>
@@ -854,16 +888,16 @@
         </svg>
         <div class="mm-wave__info">
           <p class="mm-tag"><b>[06]</b>Señal de inyección</p>
-          <p>Cada fabricante tiene su electrónica, sus códigos y su software. Por eso usamos el scanner original de cada uno: Mercedes-Benz, Scania, Volvo, Iveco, Ford Cargo, Volkswagen, Agrale e International.</p>
+          <p>Cada fabricante tiene su electrónica, sus códigos y su software. Por eso usamos el scanner original de cada uno: Mercedes-Benz, Scania, Iveco, Ford Cargo, Volkswagen, Agrale e International.</p>
         </div>
-        <div class="mm-wave__count" aria-hidden="true"><strong id="mm-wave-brand">Mercedes-Benz</strong><span class="mm-mono"><span id="mm-wave-n">01</span> / 08</span></div>
+        <div class="mm-wave__count" aria-hidden="true"><strong id="mm-wave-brand">Mercedes-Benz</strong><span class="mm-mono"><span id="mm-wave-n">01</span> / 07</span></div>
       </div>
     </section>
 
     <div class="mm-marq" aria-label="Marcas que atendemos">
       <div class="mm-marq__t">
-        <ul><li>Mercedes-Benz</li><li>Scania</li><li>Volvo</li><li>Iveco</li><li>Ford Cargo</li><li>Volkswagen</li><li>Agrale</li><li>International</li></ul>
-        <ul aria-hidden="true"><li>Mercedes-Benz</li><li>Scania</li><li>Volvo</li><li>Iveco</li><li>Ford Cargo</li><li>Volkswagen</li><li>Agrale</li><li>International</li></ul>
+        <ul><li>Mercedes-Benz</li><li>Scania</li><li>Iveco</li><li>Ford Cargo</li><li>Volkswagen</li><li>Agrale</li><li>International</li></ul>
+        <ul aria-hidden="true"><li>Mercedes-Benz</li><li>Scania</li><li>Iveco</li><li>Ford Cargo</li><li>Volkswagen</li><li>Agrale</li><li>International</li></ul>
       </div>
     </div>
 
@@ -891,19 +925,19 @@
       <div class="mm-wrap mm-who">
         <figure class="mm-who__img mm-rv" id="mm-who-img" style="margin:0">
           <!-- En Elementor: subir la foto a Medios y pegar acá su URL -->
-          <div class="mm-ht"><img src="img/emanuel-mondino.webp" alt="Emanuel Mondino con el scanner de diagnóstico conectado a un camión en el taller" loading="lazy" width="1284" height="1284"></div>
+          <div class="mm-ht"><img src="img/emanuel-banco.webp" alt="Emanuel Mondino trabajando en el banco de pruebas de bombas inyectoras, con la remera de Mondino Inyección Electrónica" loading="lazy" width="640" height="640"></div>
           <span class="mm-who__corner mm-who__corner--a"></span><span class="mm-who__corner mm-who__corner--b"></span>
-          <figcaption class="mm-who__hud"><i></i>Scanner conectado<span class="mm-who__hudx"> · Diagnóstico en curso</span></figcaption>
+          <figcaption class="mm-who__hud"><i></i>En el banco<span class="mm-who__hudx"> · Prueba de bomba</span></figcaption>
         </figure>
         <div>
           <p class="mm-tag mm-rv"><b>[—]</b>Quién atiende</p>
           <h2 class="mm-rv" id="mm-who-h" style="--d:.08s">Emanuel <span class="mm-y">Mondino.</span></h2>
-          <p class="mm-who__role mm-rv" style="--d:.12s">Inyección diésel · Diagnóstico · Mecánica pesada</p>
+          <p class="mm-who__role mm-rv" style="--d:.12s">Inyección electrónica · Electrónica · Diagnóstico computarizado</p>
           <blockquote class="mm-rv" style="--d:.16s">El que te contesta el WhatsApp es el mismo que conecta el scanner y te entrega el camión.</blockquote>
           <p class="mm-who__p mm-rv" style="--d:.2s">Sin intermediarios ni teléfono descompuesto: le explicás la falla a quien la va a resolver, y te cuenta qué encontró, qué hay que hacer y cuánto sale antes de tocar nada.</p>
           <ul class="mm-who__list mm-rv" style="--d:.24s">
             <li><b>1 a 1</b>Trato directo</li>
-            <li><b>8</b>Marcas con scanner</li>
+            <li><b>7</b>Marcas con scanner</li>
             <li><b>Ceres</b>Ruta 34</li>
           </ul>
           <a class="mm-pill mm-pill--y mm-pill--lg mm-rv" style="--d:.28s" href="https://wa.me/543491688008?text=Hola%20Emanuel%2C%20te%20escribo%20por%20mi%20cami%C3%B3n." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#mm-i-wa"/></svg>Escribirle a Emanuel</a>
@@ -944,7 +978,7 @@
             <blockquote>“Había perdido fuerza y humeaba. Le hicieron los inyectores, los probaron en banco y me lo entregaron el día que me dijeron. Anda como nuevo y gasta menos.”</blockquote>
             <figcaption><strong>Juan M.</strong><span class="mm-mono">Transportista · Ceres</span></figcaption></figure>
           <figure class="mm-quote mm-rv" style="--d:.1s"><span class="mm-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
-            <blockquote>“Les llevamos todo el mantenimiento de la flota. Con el scanner original encuentran la falla rápido y no nos cambian piezas que no hacen falta.”</blockquote>
+            <blockquote>“Cada vez que un camión de la flota tira una falla, va a lo de Mondino. Con el scanner original la encuentran rápido y no nos cambian piezas que no hacen falta.”</blockquote>
             <figcaption><strong>Logística R.</strong><span class="mm-mono">Empresa de transporte</span></figcaption></figure>
           <figure class="mm-quote mm-rv" style="--d:.2s"><span class="mm-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
             <blockquote>“En plena cosecha se me paró el camión por la bomba. Me atendieron enseguida y lo tuve andando a tiempo. Son los primeros a los que llamo.”</blockquote>
@@ -966,11 +1000,11 @@
           <div class="mm-faq__it"><h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-fa2" id="mm-fq2">¿Cuánto tarda la reparación de inyectores o una bomba?<i aria-hidden="true"></i></button></h3>
             <div class="mm-faq__a" id="mm-fa2" role="region" aria-labelledby="mm-fq2"><div><p>Depende del sistema y del estado de las piezas. Después del diagnóstico te damos un plazo concreto y te avisamos en cada etapa. Sabemos que el camión parado es plata perdida.</p></div></div></div>
           <div class="mm-faq__it"><h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-fa3" id="mm-fq3">¿Trabajan con flotas y empresas?<i aria-hidden="true"></i></button></h3>
-            <div class="mm-faq__a" id="mm-fa3" role="region" aria-labelledby="mm-fq3"><div><p>Sí. Atendemos empresas de transporte, logística y productores con varias unidades: planes de mantenimiento preventivo, historial por camión y prioridad de turno.</p></div></div></div>
+            <div class="mm-faq__a" id="mm-fa3" role="region" aria-labelledby="mm-fq3"><div><p>Sí. Atendemos empresas de transporte, logística y productores con varias unidades, con prioridad de turno y diagnóstico de cada camión con el scanner original.</p></div></div></div>
           <div class="mm-faq__it"><h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-fa4" id="mm-fq4">¿Los trabajos tienen garantía?<i aria-hidden="true"></i></button></h3>
             <div class="mm-faq__a" id="mm-fa4" role="region" aria-labelledby="mm-fq4"><div><p>Sí, todos los trabajos están garantizados. Cada inyector y cada bomba pasa por prueba en banco y el camión se prueba funcionando antes de la entrega. Te explicamos las condiciones al entregarlo.</p></div></div></div>
           <div class="mm-faq__it"><h3><button class="mm-faq__q" aria-expanded="false" aria-controls="mm-fa5" id="mm-fq5">¿Qué marcas de camiones atienden?<i aria-hidden="true"></i></button></h3>
-            <div class="mm-faq__a" id="mm-fa5" role="region" aria-labelledby="mm-fq5"><div><p>Mercedes-Benz, Scania, Volvo, Iveco, Ford Cargo, Volkswagen, Agrale e International, con el scanner original de cada marca. También maquinaria agrícola con motor diésel. Si tenés otra marca, consultanos.</p></div></div></div>
+            <div class="mm-faq__a" id="mm-fa5" role="region" aria-labelledby="mm-fq5"><div><p>Mercedes-Benz, Scania, Iveco, Ford Cargo, Volkswagen, Agrale e International, con el scanner original de cada marca. También maquinaria agrícola con motor diésel. Si tenés otra marca, consultanos.</p></div></div></div>
         </div>
       </div>
     </section>
@@ -988,7 +1022,7 @@
           <div class="mm-f"><label for="mm-camion">Marca / modelo</label><input id="mm-camion" name="camion" type="text" placeholder="Ej: Scania R450 2015"></div>
           <div class="mm-f"><label for="mm-serv">Servicio</label>
             <select id="mm-serv" name="servicio">
-              <option>Inyectores</option><option>Bomba inyectora</option><option>Diagnóstico con scanner</option><option>Mecánica general</option><option>Mantenimiento de flota</option><option>Frenos y embrague</option><option>Otro</option>
+              <option>Inyectores</option><option>Bomba inyectora</option><option>Diagnóstico computarizado</option><option>Electrónica / ECU</option><option>Otro</option>
             </select></div>
           <div class="mm-f mm-f--wide"><label for="mm-cons">Consulta *</label><textarea id="mm-cons" name="consulta" placeholder="Contanos qué síntomas tiene el camión" required></textarea></div>
           <div class="mm-form__send"><button type="submit" class="mm-pill mm-pill--dark mm-pill--lg"><svg aria-hidden="true" style="color:#25d366"><use href="#mm-i-wa"/></svg>Enviar por WhatsApp <svg class="mm-ar" aria-hidden="true"><use href="#mm-i-ar"/></svg></button></div>
@@ -1016,12 +1050,12 @@
     <div class="mm-wrap">
       <div class="mm-footer__logo">Mecánica <b>Mondino</b></div>
       <div class="mm-footer__grid">
-        <p>Taller especializado en inyección diésel, diagnóstico con scanner original y mecánica pesada para camiones y maquinaria de Ceres y la región.</p>
+        <p>Taller especializado en inyección electrónica, electrónica y diagnóstico computarizado para camiones y maquinaria de Ceres y la región.</p>
         <ul><li><a href="#mm-servicios">Servicios</a></li><li><a href="#mm-inyeccion">Inyección diésel</a></li><li><a href="#mm-diagnostico">Diagnóstico</a></li><li><a href="#mm-nosotros">Nosotros</a></li></ul>
         <ul><li><a href="https://wa.me/543491688008" target="_blank" rel="noopener">WhatsApp 3491 688008</a></li><li>Atención las 24 horas</li></ul>
         <ul class="mm-mono"><li>29°52′S 61°57′O</li><li><a href="#mm-top">Volver arriba ↑</a></li></ul>
       </div>
-      <div class="mm-footer__bot mm-mono"><span>© 2026 Mecánica Mondino · Ceres, Santa Fe</span><span>Inyección · Diagnóstico · Mecánica pesada</span></div>
+      <div class="mm-footer__bot mm-mono"><span>© 2026 Mecánica Mondino · Ceres, Santa Fe</span><span>Inyección · Electrónica · Diagnóstico</span></div>
     </div>
   </footer>
 </div>
@@ -1127,7 +1161,7 @@
   var STOPS = [320, 680, 1150, 1600, 1820]; // presión de cada etapa (efecto visual)
 
   /* --- Señal de inyección --- */
-  var BRANDS = ['Mercedes-Benz', 'Scania', 'Volvo', 'Iveco', 'Ford Cargo', 'Volkswagen', 'Agrale', 'International'];
+  var BRANDS = ['Mercedes-Benz', 'Scania', 'Iveco', 'Ford Cargo', 'Volkswagen', 'Agrale', 'International'];
   var d = 'M0 250', x = 0;
   for (var b = 0; b < 8; b++) {
     var w = 137.5, h = 80 + (b % 3) * 50 + (b === 5 ? 20 : 0);
