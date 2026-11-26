@@ -365,6 +365,24 @@
 @keyframes mm-marq{ to{ transform:translateX(-50%); } }
 
 /* ---------- 9. Galería ---------- */
+/* Banco en video */
+.mm-bench{ display:grid; gap:40px; align-items:end; }
+@media (min-width:1000px){ .mm-bench{ grid-template-columns:1fr 1.25fr; gap:64px; } }
+.mm-bench__vids{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (min-width:1000px){ .mm-bench__vids{ gap:18px; } .mm-bench__vids .mm-reel:nth-child(2){ margin-top:72px; } }
+.mm-reel{ position:relative; aspect-ratio:9/16; overflow:hidden; background:#15161a; border:1px solid var(--mm-line); margin:0; }
+.mm-reel video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.8) contrast(1.06); }
+.mm-reel::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,9,11,.55),transparent 22%,transparent 70%,rgba(8,9,11,.85)); pointer-events:none; }
+.mm-reel__top{ position:absolute; top:12px; left:12px; right:12px; z-index:2; display:flex; justify-content:space-between; font-family:var(--mm-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mm-white); }
+.mm-reel__top b{ display:inline-flex; align-items:center; gap:7px; font-weight:400; }
+.mm-reel__top b::before{ content:""; width:7px; height:7px; border-radius:50%; background:#ff3b30; animation:mm-blink 1.2s steps(2) infinite; }
+.mm-reel figcaption{ position:absolute; left:14px; right:14px; bottom:14px; z-index:2; }
+.mm-reel figcaption strong{ display:block; font-family:var(--mm-display); font-weight:500; font-size:clamp(16px,1.5vw,22px); letter-spacing:-.02em; color:var(--mm-white); line-height:1.1; }
+.mm-reel figcaption span{ display:block; margin-top:6px; font-family:var(--mm-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--mm-y); }
+.mm-bench__list{ display:grid; margin-top:30px; border-top:1px solid var(--mm-line); }
+.mm-bench__list li{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--mm-line); font-size:15px; color:var(--mm-white); }
+.mm-bench__list li span{ font-family:var(--mm-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mm-mute); align-self:center; }
+@media (max-width:520px){ .mm-reel__top{ font-size:9.5px; top:10px; left:10px; right:10px; } .mm-reel figcaption{ left:10px; right:10px; bottom:10px; } }
 /* Emanuel */
 .mm-who{ display:grid; gap:40px; align-items:center; }
 @media (min-width:900px){ .mm-who{ grid-template-columns:1.05fr 1fr; gap:72px; } }
@@ -608,19 +626,19 @@
         </div>
 
         <ol class="mm-index">
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1777900201609-ad2f57813ab8?auto=format&fit=crop&w=700&q=60">
+          <li class="mm-row mm-rv" data-img="img/inyectores-entrega.webp">
             <span class="mm-row__n">01</span>
             <h3>Inyectores</h3>
             <p>Reparación, limpieza ultrasónica y calibración con prueba en banco y codificación final en la ECU.</p>
             <ul><li>Mecánicos</li><li>Common rail</li><li>Bosch · Delphi · Denso</li><li>Siemens / Continental</li><li>Bomba-inyector</li></ul>
           </li>
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1767884162326-54d3e26d444a?auto=format&fit=crop&w=700&q=60">
+          <li class="mm-row mm-rv" data-img="img/banco-calibracion.webp">
             <span class="mm-row__n">02</span>
             <h3>Bombas inyectoras</h3>
             <p>Reparación integral con repuestos de calidad y puesta a punto según especificación de fábrica.</p>
             <ul><li>Lineales</li><li>Rotativas</li><li>Alta presión CR</li><li>Banco de pruebas</li></ul>
           </li>
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1552656967-7a0991a13906?auto=format&fit=crop&w=700&q=60">
+          <li class="mm-row mm-rv" data-img="img/diagnostico-kess.webp">
             <span class="mm-row__n">03</span>
             <h3>Diagnóstico con scanner</h3>
             <p>Scanner original de cada marca para encontrar la falla real desde el primer día, sin cambiar piezas de más.</p>
@@ -632,7 +650,7 @@
             <p>Reparaciones de motor y tren rodante hechas por gente que conoce el camión de trabajo.</p>
             <ul><li>Motor</li><li>Tren delantero</li><li>Suspensión</li></ul>
           </li>
-          <li class="mm-row mm-rv" data-img="https://images.unsplash.com/photo-1578857371787-189d8b9eda84?auto=format&fit=crop&w=700&q=60">
+          <li class="mm-row mm-rv" data-img="img/diagnostico-en-campo.webp">
             <span class="mm-row__n">05</span>
             <h3>Mantenimiento de flotas</h3>
             <p>Service y mantenimiento preventivo programado para que tus unidades no paren en plena cosecha ni en ruta.</p>
@@ -655,7 +673,7 @@
         <div class="mm-inj-intro__img mm-rv">
           <div class="mm-ht">
             <!-- EDITAR: foto real del banco de pruebas -->
-            <img src="https://images.unsplash.com/photo-1777900201609-ad2f57813ab8?auto=format&fit=crop&w=1300&q=70" alt="Motor diésel de camión en revisión del sistema de inyección" loading="lazy">
+            <img src="img/banco-common-rail.webp" alt="Inyector conectado al banco de pruebas Common Rail en el taller de Mecánica Mondino" loading="lazy" style="object-position:50% 40%">
           </div>
           <span class="mm-cross" style="left:62%;top:38%;z-index:2" aria-hidden="true"></span>
           <div class="mm-hud__box"><b>Banco de pruebas</b><br>Caudal · Retorno · Estanqueidad</div>
@@ -703,37 +721,66 @@
 
         <ol>
           <li class="mm-step mm-step--l">
-            <div class="mm-step__img mm-ht"><img src="https://images.unsplash.com/photo-1552656967-7a0991a13906?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy"></div>
+            <div class="mm-step__img mm-ht"><img src="img/diagnostico-kess.webp" alt="Lectura de la ECU de un camión Mercedes-Benz con el equipo de diagnóstico" loading="lazy"></div>
             <p class="mm-tag"><b>01</b>Diagnóstico</p>
             <h3>Conectamos el scanner original</h3>
             <p>Leemos fallas, parámetros y caudales de retorno con el equipo de la marca.</p>
           </li>
           <li class="mm-step mm-step--r">
-            <div class="mm-step__img mm-ht"><img src="https://images.unsplash.com/photo-1767884162326-54d3e26d444a?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy"></div>
+            <div class="mm-step__img mm-ht"><img src="img/inyectores-desarmado.webp" alt="Inyectores desarmados pieza por pieza para su limpieza" loading="lazy"></div>
             <p class="mm-tag"><b>02</b>Desarmado y limpieza</p>
             <h3>Pieza por pieza</h3>
             <p>Desarmamos, limpiamos por ultrasonido y revisamos cada componente.</p>
           </li>
           <li class="mm-step mm-step--l">
-            <div class="mm-step__img mm-ht"><img src="https://images.unsplash.com/photo-1777900201609-ad2f57813ab8?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy"></div>
+            <div class="mm-step__img mm-ht"><img src="img/banco-bomba-lineal.webp" alt="Bomba inyectora en el banco de pruebas" loading="lazy"></div>
             <p class="mm-tag"><b>03</b>Prueba en banco</p>
             <h3>Medimos, no suponemos</h3>
             <p>Caudal, estanqueidad y pulverización en distintas condiciones de trabajo.</p>
           </li>
           <li class="mm-step mm-step--r">
-            <div class="mm-step__img mm-ht"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy"></div>
+            <div class="mm-step__img mm-ht"><img src="img/banco-calibracion.webp" alt="Manómetros y display del banco durante la calibración" loading="lazy"></div>
             <p class="mm-tag"><b>04</b>Calibración</p>
             <h3>Al valor de fábrica</h3>
             <p>Ajustamos a especificación y codificamos los inyectores en la ECU.</p>
           </li>
           <li class="mm-step mm-step--l">
-            <div class="mm-step__img mm-ht"><img src="https://images.unsplash.com/photo-1602607771743-9f829d8419e9?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy"></div>
+            <div class="mm-step__img mm-ht"><img src="img/inyectores-entrega.webp" alt="Inyectores reparados listos para entregar con el sobre de Mondino Inyección Electrónica" loading="lazy"></div>
             <p class="mm-tag"><b>05</b>Entrega con garantía</p>
             <h3>De vuelta a la ruta</h3>
             <p>Probamos el camión funcionando y te lo entregamos con trabajo garantizado.</p>
           </li>
         </ol>
         <div class="mm-gauge__steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ EN EL BANCO (videos reales) ============ -->
+    <!-- En Elementor: subir los videos y sus portadas a Medios y pegar acá sus URLs -->
+    <section class="mm-sec" id="mm-banco" data-label="En el banco" aria-labelledby="mm-bench-h">
+      <div class="mm-wrap mm-bench">
+        <div>
+          <p class="mm-tag mm-rv"><b>[—]</b>En el banco</p>
+          <h2 class="mm-h2 mm-rv" id="mm-bench-h" style="--d:.08s">Así se prueba <span class="mm-y">una bomba.</span></h2>
+          <p class="mm-lead mm-rv" style="--d:.14s;margin-top:20px">Grabado en el taller. La bomba gira en el banco y cada salida carga su probeta: así se ve si todos los cilindros reciben el mismo caudal antes de que vuelva a tu camión.</p>
+          <ul class="mm-bench__list mm-rv" style="--d:.2s">
+            <li>Bombas lineales y rotativas<span>Banco de prueba</span></li>
+            <li>Inyectores common rail<span>Banco CR</span></li>
+            <li>Caudal, presión y retorno<span>Medido</span></li>
+          </ul>
+        </div>
+        <div class="mm-bench__vids">
+          <figure class="mm-reel mm-rv">
+            <video src="video/banco-bomba-lineal.mp4" poster="img/banco-bomba-lineal.webp" muted loop playsinline preload="none" aria-label="Video: bomba inyectora lineal funcionando en el banco de pruebas"></video>
+            <div class="mm-reel__top" aria-hidden="true"><b>Rec</b><span>Banco 01</span></div>
+            <figcaption><strong>Bomba lineal en banco</strong><span>Prueba de caudal</span></figcaption>
+          </figure>
+          <figure class="mm-reel mm-rv" style="--d:.1s">
+            <video src="video/banco-prueba-bomba.mp4" poster="img/banco-calibracion.webp" muted loop playsinline preload="none" aria-label="Video: bomba inyectora en el banco con manómetros y display de medición"></video>
+            <div class="mm-reel__top" aria-hidden="true"><b>Rec</b><span>Banco 02</span></div>
+            <figcaption><strong>Calibración</strong><span>Manómetros y display</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -823,13 +870,12 @@
     <!-- ============ 9. GALERÍA + NOSOTROS ============ -->
     <section class="mm-gal" id="mm-nosotros" data-label="Nosotros" aria-labelledby="mm-gal-h">
       <div class="mm-gal__stick">
-        <!-- EDITAR: reemplazar por fotos reales del taller -->
-        <div class="mm-slide is-on"><div class="mm-ht"><img src="https://images.unsplash.com/photo-1530046614490-89e6f776b83b?auto=format&fit=crop&w=2000&q=70" alt="Interior del taller mecánico con bancos de trabajo y herramientas" loading="lazy"></div>
-          <div class="mm-slide__cap"><h3><small>[01]</small>El taller, Ceres</h3><p>Herramienta específica para camión y espacio para trabajar unidades completas.</p></div></div>
-        <div class="mm-slide"><div class="mm-ht"><img src="https://images.unsplash.com/photo-1708449474154-e76585464b5e?auto=format&fit=crop&w=2000&q=70" alt="Mecánico trabajando debajo de un camión" loading="lazy"></div>
-          <div class="mm-slide__cap"><h3><small>[02]</small>Mecánica pesada</h3><p>Motor, embrague, frenos, tren delantero y suspensión.</p></div></div>
-        <div class="mm-slide"><div class="mm-ht"><img src="https://images.unsplash.com/photo-1777900201609-ad2f57813ab8?auto=format&fit=crop&w=2000&q=70" alt="Motor diésel de camión listo para la prueba final" loading="lazy"></div>
-          <div class="mm-slide__cap"><h3><small>[03]</small>Prueba final</h3><p>Cada trabajo se prueba con el motor funcionando antes de entregarlo.</p></div></div>
+        <div class="mm-slide is-on"><div class="mm-ht"><img src="img/laboratorio-inyectores.webp" alt="Inyectores sobre la mesa del laboratorio con el banco de pruebas de fondo" loading="lazy" style="object-position:50% 62%"></div>
+          <div class="mm-slide__cap"><h3><small>[01]</small>El laboratorio</h3><p>Banco de pruebas con monitoreo en pantalla: cada inyector se mide antes y después.</p></div></div>
+        <div class="mm-slide"><div class="mm-ht"><img src="img/limpieza-ultrasonido.webp" alt="Batea de limpieza por ultrasonido con piezas de inyección" loading="lazy"></div>
+          <div class="mm-slide__cap"><h3><small>[02]</small>Limpieza por ultrasonido</h3><p>Las piezas se limpian por ultrasonido antes de armar: sin restos que tapen un pico.</p></div></div>
+        <div class="mm-slide"><div class="mm-ht"><img src="img/diagnostico-en-campo.webp" alt="Emanuel Mondino con el carro de diagnóstico al lado de un camión MAN" loading="lazy" style="object-position:35% 62%"></div>
+          <div class="mm-slide__cap"><h3><small>[03]</small>Al pie del camión</h3><p>El equipo de diagnóstico va hasta la unidad. Cada trabajo se prueba con el motor en marcha.</p></div></div>
         <div class="mm-slide"><div class="mm-ht"><img src="https://images.unsplash.com/photo-1602607771743-9f829d8419e9?auto=format&fit=crop&w=2000&q=70" alt="Camión con faros encendidos en la niebla, listo para volver a la ruta" loading="lazy"></div>
           <div class="mm-slide__cap"><h3><small>[04]</small>De vuelta a la ruta</h3><p>Plazos claros y aviso en cada etapa, para que sepas cuándo salís.</p></div></div>
         <div class="mm-gal__label">
@@ -1196,6 +1242,14 @@
   }
   params();
   var consoleVisible = false;
+
+  // Videos del banco: se reproducen solo cuando están en pantalla
+  var reels = Array.prototype.slice.call(document.querySelectorAll('.mm-reel video'));
+  if (reduce) { reels.forEach(function (v) { v.controls = true; v.preload = 'metadata'; }); }
+  else if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (en) { en.forEach(function (x) { var v = x.target; if (x.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); } }); }, { threshold: .35 });
+    reels.forEach(function (v) { vio.observe(v); });
+  }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { consoleVisible = en[0].isIntersecting; }, { threshold: .3 }).observe($('#mm-console'));
   if (!reduce) {
     setInterval(function () { if (consoleVisible) params(); }, 650);
